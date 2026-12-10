@@ -1,0 +1,40 @@
+# Minimal Supabase CLI config. `supabase init` would generate a fuller file; these are the parts BroomUp needs.
+project_id = "broomup"
+
+[api]
+port = 54321
+schemas = ["public", "graphql_public"]
+
+[db]
+port = 54322
+major_version = 15
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[realtime]
+enabled = true
+
+[storage]
+enabled = true
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["broomup://", "exp://127.0.0.1:8081"]
+
+[auth.email]
+enable_signup = true
+# OTP codes by email. Locally they land in Inbucket/Mailpit (http://localhost:54324).
+otp_length = 6
+otp_expiry = 3600
+
+[functions.analyze-report]
+verify_jwt = true
+
+[functions.whatsapp-webhook]
+verify_jwt = false
+
+[functions.notify-whatsapp]
+verify_jwt = false

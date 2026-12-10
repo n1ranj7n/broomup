@@ -1,0 +1,57 @@
+{
+  "expo": {
+    "name": "BroomUp",
+    "slug": "broomup",
+    "scheme": "broomup",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "ae.broomup.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "BroomUp needs the camera to take report photos.",
+        "NSLocationWhenInUseUsageDescription": "BroomUp uses your location only when you report, so crews know where to go.",
+        "NSPhotoLibraryUsageDescription": "Pick a photo of pollution you already took."
+      }
+    },
+    "android": {
+      "package": "ae.broomup.app",
+      "permissions": [
+        "CAMERA",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-localization",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "BroomUp needs the camera to take report photos."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "BroomUp uses your location only when you report, so crews know where to go."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Pick a photo of pollution you already took."
+        }
+      ],
+      "expo-notifications"
+    ],
+    "extra": {
+      "supportsRTL": true
+    },
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

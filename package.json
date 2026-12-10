@@ -1,0 +1,43 @@
+{
+  "name": "broomup",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspace @broomup/shared",
+    "build:dashboard": "npm run build --workspace @broomup/dashboard",
+    "dev:dashboard": "npm run dev --workspace @broomup/dashboard",
+    "dev:mobile": "npm run start --workspace @broomup/mobile",
+    "sync:functions": "node scripts/sync-shared-to-functions.mjs",
+    "gen:seed": "node scripts/generate-seed.mjs",
+    "validate:sql": "node scripts/validate-sql.mjs",
+    "test:functions": "node scripts/test-functions.mjs",
+    "check": "npm run typecheck && npm test && npm run build:dashboard"
+  },
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native-screens": "~4.30.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native": "0.88.1",
+    "rollup": "npm:@rollup/wasm-node@4.70.0",
+    "vite": {
+      "esbuild": "npm:esbuild-wasm@0.25.12"
+    }
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3"
+  },
+  "dependencies": {
+    "expo-router": "~58.0.34"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "//": "expo-router is listed at the root on purpose: hoisting it next to babel-preset-expo lets Metro find the app root in this npm workspace."
+}

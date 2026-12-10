@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BroomUp product tour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Readex+Pro:wght@300..700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{
+  --ink:#0D2E36; --ink2:#1C4550; --slate:#4B6870; --mist:#9FB9BF; --line:#D5E2E2;
+  --salt:#F2F6F5; --white:#fff; --lagoon:#0A7C7A; --lagoon-deep:#075E5D; --foam:#5CD6C8; --foam-tint:#DDF5F1;
+  --sand:#E9DFCB; --sea:#BFE3E0; --land:#EDEFEA;
+  --minor:#1F7A52; --minor-t:#E3F3EA;
+  --mod:#F2B21B; --mod-text:#8A5A00; --mod-t:#FDF1D3;
+  --ser:#C2410C; --ser-text:#A8360A; --ser-t:#FDE8DD;
+  --haz:#9F1239; --haz-t:#FBE4EA;
+  --pos:#5B4FC4; --pos-t:#ECEAFB;
+  --wa:#1F7A52;
+  --display:'Archivo','Readex Pro',system-ui,sans-serif;
+  --body:'Readex Pro',system-ui,sans-serif;
+  --float:0 8px 24px rgba(13,46,54,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--salt);line-height:1.5;font-size:16px}
+svg{display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--lagoon);outline-offset:2px;border-radius:6px}
+.num{font-variant-numeric:tabular-nums}
+[data-lucide]{width:20px;height:20px;stroke-width:1.75;flex:none}
+
+/* ---------- Review page chrome ---------- */
+.page{max-width:1480px;margin:0 auto;padding:0 20px 80px}
+.intro{display:grid;gap:28px;padding:40px 0 32px;grid-template-columns:1fr}
+.intro-logo{width:min(320px,80vw);height:auto}
+.intro h1{font-family:var(--display);font-stretch:118%;font-weight:800;font-size:clamp(34px,6vw,58px);line-height:1.04;letter-spacing:-.02em;max-width:16ch}
+.intro p{color:var(--slate);max-width:60ch;font-size:17px}
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--white);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.jump a:hover{border-color:var(--lagoon)}
+.tideline{height:28px;width:100%;color:var(--mist)}
+@media (min-width:960px){.intro{grid-template-columns:1.1fr .9fr;align-items:end}}
+
+.sec{padding-top:48px}
+.sec-head{display:grid;gap:8px;margin-bottom:24px;max-width:72ch}
+.sec-head h2{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(26px,4vw,36px);line-height:1.1;letter-spacing:-.01em}
+.sec-head p{color:var(--slate)}
+.hint{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--slate)}
+.hint [data-lucide]{width:16px;height:16px}
+
+/* Horizontal rail of devices: swipe on phones, scroll on desktop */
+.rail{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 24px;margin:0 -20px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.rail > figure{scroll-snap-align:center;flex:none;display:grid;gap:14px;justify-items:start}
+figcaption{max-width:320px;font-size:14px;color:var(--slate)}
+figcaption b{display:block;color:var(--ink);font-weight:600;font-size:16px}
+figcaption .step{font-family:var(--display);font-stretch:112%;font-weight:700;color:var(--lagoon);margin-right:6px}
+
+/* ---------- Phone frame ---------- */
+.phone{width:320px;height:668px;border-radius:48px;background:var(--ink);padding:10px;box-shadow:0 30px 60px -30px rgba(13,46,54,.5)}
+.screen{position:relative;width:300px;height:648px;border-radius:38px;overflow:hidden;background:var(--salt);display:flex;flex-direction:column}
+.sbar{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;font-size:14px;font-weight:600;position:relative;z-index:5}
+.sbar .ic{display:flex;gap:5px;align-items:center}
+.sbar [data-lucide]{width:15px;height:15px;stroke-width:2.2}
+.island{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:92px;height:26px;border-radius:20px;background:#000}
+.sbar.on-dark{color:#fff}
+.homebar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:110px;height:4px;border-radius:4px;background:var(--ink);opacity:.85;z-index:9}
+.homebar.light{background:#fff}
+.scroll{flex:1;overflow:hidden;position:relative}
+
+/* Shared app components */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:14px;font-weight:600;font-size:16px;width:100%}
+.btn-primary{background:var(--lagoon);color:#fff}
+.btn-secondary{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn-foam{background:var(--foam);color:var(--ink)}
+.btn-quiet{color:var(--lagoon);height:44px}
+.btn-sm{height:40px;border-radius:10px;font-size:14px;padding:0 14px;width:auto}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:6px;font-size:13px;font-weight:600;white-space:nowrap}
+.chip [data-lucide]{width:14px;height:14px;stroke-width:2.4}
+.sev-minor{background:var(--minor-t);color:var(--minor)}
+.sev-mod{background:var(--mod-t);color:var(--mod-text)}
+.sev-ser{background:var(--ser-t);color:var(--ser-text)}
+.sev-haz{background:var(--haz-t);color:var(--haz)}
+.sev-pos{background:var(--pos-t);color:var(--pos)}
+.concept{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:5px;background:var(--salt);color:var(--slate);border:1px solid var(--line);vertical-align:middle}
+.ref{font-family:var(--display);font-stretch:112%;font-weight:700;letter-spacing:.01em}
+.coords{font-size:13px;color:var(--slate);font-variant-numeric:tabular-nums}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px}
+.photo{position:relative;overflow:hidden;background:var(--sand)}
+.photo > svg{width:100%;height:100%}
+
+/* Tab bar with raised Report button */
+.tabs{flex:none;height:86px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 72px 1fr 1fr;align-items:start;padding:8px 6px 0;position:relative;z-index:6}
+.tab{display:grid;justify-items:center;gap:4px;font-size:11px;line-height:14px;color:var(--slate);font-weight:500;white-space:nowrap;min-width:0}
+.tab [data-lucide]{width:22px;height:22px}
+.tab.on{color:var(--lagoon)}
+.tab.on [data-lucide]{stroke-width:2.2}
+.report-btn{position:relative;margin-top:-38px;justify-self:center;display:grid;justify-items:center;gap:4px;font-size:11px;line-height:14px;font-weight:600;white-space:nowrap}
+.report-btn .disc{width:60px;height:60px;border-radius:50%;background:var(--ink);display:grid;place-items:center;box-shadow:var(--float);border:4px solid #fff}
+.report-btn svg{width:30px;height:30px}
+
+/* ---------- Screen 1: onboarding ---------- */
+.onb-top{background:var(--ink);color:#fff;padding:8px 24px 0;position:relative;height:306px;flex:none;margin-top:-44px;padding-top:56px}
+.onb-lang{position:absolute;right:20px;top:56px;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mist);border:1px solid var(--ink2);padding:6px 10px;border-radius:999px}
+.onb-lang [data-lucide]{width:16px;height:16px}
+.onb-mark{width:104px;height:104px;margin:18px 0 0 -8px}
+.onb-mark .sw{stroke-dasharray:90;stroke-dashoffset:90;animation:sweep .9s cubic-bezier(.2,.8,.2,1) forwards}
+.onb-mark .sw:nth-of-type(2){animation-delay:.12s}
+.onb-mark .sw:nth-of-type(3){animation-delay:.24s}
+.onb-mark .dot{opacity:0;transform:translateY(12px);transform-box:fill-box;animation:lift .5s .55s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes sweep{to{stroke-dashoffset:0}}
+@keyframes lift{to{opacity:1;transform:none}}
+.onb-top h3{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:28px;line-height:1.05;letter-spacing:-.02em;margin-top:8px}
+.onb-wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:34px}
+.onb-body{padding:12px 24px 0;display:grid;gap:10px}
+.onb-body p{font-size:15px;color:var(--slate);margin-bottom:6px}
+.uaepass{display:flex;align-items:center;justify-content:space-between;height:52px;border-radius:14px;border:1.5px dashed var(--mist);padding:0 14px;font-weight:600;font-size:15px;background:#fff}
+.uaepass span{display:flex;align-items:center;gap:8px}
+.legal{font-size:12px;color:var(--slate);text-align:center;margin-top:2px}
+
+/* ---------- Screen 2: home map ---------- */
+.home-top{position:absolute;top:44px;left:12px;right:12px;display:flex;gap:8px;z-index:4}
+.loc-pill{flex:1;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;background:#fff;border-radius:999px;box-shadow:var(--float);font-size:14px;font-weight:500}
+.loc-pill small{color:var(--slate);font-weight:400;margin-left:auto}
+.round-btn{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--float);position:relative}
+.round-btn .badge{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--ser);border:2px solid #fff}
+.map-full{position:absolute;inset:0}
+.map-full svg{width:100%;height:100%}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -6px 24px rgba(13,46,54,.12);padding:10px 16px 8px;z-index:3}
+.grabber{width:40px;height:5px;border-radius:5px;background:var(--line);margin:0 auto 10px}
+.sheet h4{font-size:16px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline}
+.sheet h4 small{font-weight:400;font-size:13px;color:var(--slate)}
+.near{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.near:last-child{border-bottom:0}
+.near .th{width:44px;height:44px;border-radius:10px;overflow:hidden}
+.near .t{font-size:14px;font-weight:600;line-height:1.25}
+.near .m{font-size:12px;color:var(--slate);display:flex;gap:10px}
+.dist{font-size:12px;color:var(--slate);text-align:right}
+
+/* ---------- Screen 3: camera ---------- */
+.cam{background:#000;color:#fff}
+.cam .photo{position:absolute;inset:0}
+.cam-top{position:absolute;top:44px;left:16px;right:16px;display:flex;justify-content:space-between;z-index:3}
+.cam-ic{width:40px;height:40px;border-radius:50%;background:rgba(13,46,54,.55);backdrop-filter:blur(6px);display:grid;place-items:center}
+.guide{position:absolute;left:30px;right:30px;top:150px;height:260px;z-index:2}
+.guide i{position:absolute;width:30px;height:30px;border:3px solid #fff;border-radius:4px}
+.guide i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}
+.guide i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.guide i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}
+.guide i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.scanline{position:absolute;left:8px;right:8px;height:2px;background:var(--foam);box-shadow:0 0 12px var(--foam);top:50%;animation:scan 2.4s ease-in-out infinite alternate}
+@keyframes scan{from{top:8%}to{top:92%}}
+.cam-hint{position:absolute;top:104px;left:50%;transform:translateX(-50%);z-index:3;background:rgba(13,46,54,.7);backdrop-filter:blur(6px);padding:8px 14px;border-radius:999px;font-size:13px;white-space:nowrap}
+.gps{position:absolute;top:426px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:6px;align-items:center;font-size:12px;background:rgba(13,46,54,.7);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.gps [data-lucide]{width:14px;height:14px;color:var(--foam)}
+.cam-tray{position:absolute;left:0;right:0;bottom:0;height:190px;background:linear-gradient(rgba(13,46,54,0),rgba(13,46,54,.96) 32%,var(--ink) 60%);z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:40px 30px 52px}
+.cam .cam-tray .thumb{position:relative;inset:auto;width:46px;height:46px;border-radius:10px;overflow:hidden;border:2px solid #fff}
+.shutter{width:78px;height:78px;border-radius:50%;border:4px solid #fff;display:grid;place-items:center}
+.shutter i{width:62px;height:62px;border-radius:50%;background:var(--foam);display:block}
+.cam-mode{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-size:12px;color:var(--mist);z-index:4;display:flex;gap:28px;justify-content:center;white-space:nowrap}
+.cam-mode b{color:#fff;font-weight:600}
+.cam-flip{width:46px;height:46px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
+
+/* ---------- Screen 4: AI result ---------- */
+.ai-photo{height:236px;flex:none;margin-top:-44px}
+.ai-back{position:absolute;top:50px;left:14px;z-index:3}
+.ai-sheet{flex:1;background:#fff;border-radius:22px 22px 0 0;margin-top:-22px;position:relative;z-index:2;padding:16px 18px 0;display:flex;flex-direction:column;gap:12px}
+.ai-kicker{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--lagoon-deep);font-weight:500}
+.ai-kicker [data-lucide]{width:16px;height:16px}
+.ai-title{font-family:var(--display);font-stretch:110%;font-weight:800;font-size:22px;line-height:1.15;letter-spacing:-.01em}
+.ai-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tags{border:1px solid var(--line);border-radius:14px}
+.tag{display:grid;grid-template-columns:28px 1fr auto auto;gap:8px;align-items:center;padding:9px 12px;font-size:14px;border-bottom:1px solid var(--line)}
+.tag:last-child{border-bottom:0}
+.tag .ico{width:28px;height:28px;border-radius:8px;background:var(--foam-tint);color:var(--lagoon-deep);display:grid;place-items:center}
+.tag .ico [data-lucide]{width:16px;height:16px}
+.tag .cnt{font-family:var(--display);font-stretch:112%;font-weight:700;font-size:16px}
+.tag .conf{font-size:12px;color:var(--slate);width:34px;text-align:right}
+.loc-line{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.loc-line [data-lucide]{width:18px;height:18px;color:var(--lagoon);margin-top:2px}
+.ai-actions{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:auto;padding-bottom:22px}
+.ai-actions .btn-secondary{width:52px;padding:0}
+.pts-note{font-size:12px;color:var(--slate);display:flex;gap:6px;align-items:center}
+.pts-note [data-lucide]{width:14px;height:14px;color:var(--lagoon)}
+
+/* ---------- Screen 5: offline ---------- */
+.off-banner{flex:none;background:var(--slate);color:#fff;font-size:13px;display:flex;align-items:center;gap:8px;padding:8px 18px}
+.off-banner [data-lucide]{width:16px;height:16px}
+.off-body{padding:26px 22px 0;display:grid;gap:16px}
+.off-illu{width:96px;height:96px}
+.off-body h3{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:26px;line-height:1.1}
+.off-body p{color:var(--slate);font-size:15px}
+.queue{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px;align-items:center}
+.queue .th{width:64px;height:64px;border-radius:10px;overflow:hidden}
+.queue .t{font-weight:600;font-size:15px}
+.q-status{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--slate);margin-top:4px}
+.q-dots{display:inline-flex;gap:3px}
+.q-dots i{width:5px;height:5px;border-radius:50%;background:var(--mist);animation:qd 1.4s infinite}
+.q-dots i:nth-child(2){animation-delay:.2s}.q-dots i:nth-child(3){animation-delay:.4s}
+@keyframes qd{50%{background:var(--lagoon)}}
+.saved-list{font-size:13px;color:var(--slate);display:grid;gap:6px}
+.saved-list div{display:flex;gap:8px;align-items:center}
+.saved-list [data-lucide]{width:16px;height:16px;color:var(--minor)}
+
+/* ---------- Screen 6: report status ---------- */
+.hdr{flex:none;display:flex;align-items:center;gap:10px;padding:4px 16px 10px}
+.hdr .back{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid var(--line)}
+.hdr h3{font-size:17px;font-weight:600}
+.hdr .sub{font-size:12px;color:var(--slate)}
+.ba{margin:0 16px;border-radius:16px;overflow:hidden;height:158px;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#fff;position:relative}
+.ba .photo{height:100%}
+.ba-lbl{position:absolute;bottom:8px;font-size:11px;font-weight:600;background:rgba(13,46,54,.78);color:#fff;padding:3px 8px;border-radius:6px}
+.st-meta{display:flex;justify-content:space-between;align-items:center;margin:12px 16px 4px}
+.timeline{position:relative;margin:4px 16px 0;padding:10px 0 0 44px}
+.timeline svg.tl{position:absolute;left:0;top:0;width:40px;height:100%}
+.ev{position:relative;padding-bottom:11px}
+.ev .node{position:absolute;left:-36px;top:1px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--lagoon);color:#fff}
+.ev .node [data-lucide]{width:13px;height:13px;stroke-width:2.6}
+.ev.done-last .node{background:var(--minor);box-shadow:0 0 0 5px var(--minor-t)}
+.ev .t{font-weight:600;font-size:14px;display:flex;justify-content:space-between}
+.ev .t time{font-weight:400;color:var(--slate);font-size:12px;font-variant-numeric:tabular-nums}
+.ev .d{font-size:12.5px;color:var(--slate);line-height:1.4}
+.earn{margin:0 16px;padding:10px 12px;border-radius:12px;background:var(--foam-tint);color:var(--lagoon-deep);font-size:13.5px;font-weight:500;display:flex;gap:8px;align-items:center}
+.earn b{font-family:var(--display);font-stretch:112%;font-size:16px}
+
+/* ---------- Screen 7: wallet ---------- */
+.wallet-card{margin:4px 16px 0;height:156px;border-radius:24px;background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:18px 20px;flex:none}
+.wallet-card .pattern{position:absolute;inset:0;width:100%;height:100%}
+.wc-top{display:flex;justify-content:space-between;align-items:center;position:relative;font-size:13px;color:var(--mist)}
+.wc-top svg{width:28px;height:28px}
+.wc-bal{position:relative;margin-top:16px}
+.wc-bal b{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:42px;line-height:1;letter-spacing:-.02em}
+.wc-bal span{font-size:14px;color:var(--mist);margin-left:6px}
+.wc-foot{position:absolute;left:20px;right:20px;bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--mist);white-space:nowrap}
+.w-sec{padding:16px 16px 0}
+.w-sec h4{font-size:15px;font-weight:600;margin-bottom:8px;display:flex;justify-content:space-between}
+.w-sec h4 a{font-weight:500;color:var(--lagoon);text-decoration:none;font-size:13px}
+.rewards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rw{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 10px;display:grid;grid-template-columns:30px 1fr;gap:2px 8px;align-items:center;font-size:13px;line-height:1.25}
+.rw .ri{grid-row:span 2}
+.rw .ri{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--foam-tint);color:var(--lagoon-deep)}
+.rw .ri [data-lucide]{width:17px;height:17px}
+.rw b{font-weight:600;font-size:12.5px}
+.rw .p{font-family:var(--display);font-stretch:112%;font-weight:700;font-size:13px;color:var(--lagoon-deep)}
+.rw.dim{background:var(--salt);border-style:dashed}
+.act{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line)}
+.act b{font-family:var(--display);font-stretch:112%;color:var(--minor)}
+
+/* ---------- Screen 8: profile ---------- */
+.pf-head{display:flex;gap:14px;align-items:center;padding:8px 20px 14px}
+.avatar{width:58px;height:58px;border-radius:50%;background:var(--foam);color:var(--ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:21px;font-stretch:112%}
+.pf-head b{font-size:18px;font-weight:600;display:block}
+.pf-head span{font-size:13px;color:var(--slate)}
+.pf-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:0 16px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.pf-stats div{padding:12px 10px;border-right:1px solid var(--line)}
+.pf-stats div:last-child{border-right:0}
+.pf-stats b{font-family:var(--display);font-stretch:118%;font-weight:800;font-size:22px;display:block;line-height:1.1}
+.pf-stats span{font-size:12px;color:var(--slate)}
+.group{margin:14px 16px 0;background:#fff;border:1px solid var(--line);border-radius:16px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14.5px}
+.row:last-child{border-bottom:0}
+.row [data-lucide]{color:var(--slate)}
+.row .r{margin-left:auto;color:var(--slate);font-size:13px;display:flex;align-items:center;gap:4px}
+.row .r [data-lucide]{width:16px;height:16px}
+.seg{margin-left:auto;display:flex;background:var(--salt);border-radius:999px;padding:3px;font-size:13px}
+.seg span{padding:4px 10px;border-radius:999px}
+.seg .on{background:var(--ink);color:#fff}
+.switch{margin-left:auto;width:42px;height:26px;border-radius:999px;background:var(--lagoon);position:relative}
+.switch::after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+
+/* ---------- RTL screen ---------- */
+.rtl{direction:rtl;font-family:var(--body)}
+.rtl .ai-title{font-family:var(--body);font-weight:700;font-size:22px;line-height:1.4}
+.rtl .ai-sheet{line-height:1.7}
+.rtl .tag{line-height:1.5}
+.rtl .flip{transform:scaleX(-1)}
+.rtl .ai-back{left:auto;right:14px}
+
+/* ---------- Dashboard ---------- */
+.db-wrap{overflow-x:auto;margin:0 -20px;padding:0 20px 16px;-webkit-overflow-scrolling:touch}
+.db{width:1440px;height:940px;background:var(--salt);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:224px 1fr;box-shadow:0 30px 60px -40px rgba(13,46,54,.45)}
+.db-side{background:var(--ink);color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+.db-side .lg{display:flex;align-items:center;gap:10px;padding:0 8px 22px}
+.db-side .lg svg{width:34px;height:34px}
+.db-side .lg b{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:20px;letter-spacing:-.01em}
+.db-side .lg b span{color:var(--foam)}
+.nav{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--mist);font-size:14.5px}
+.nav.on{background:var(--ink2);color:#fff}
+.nav .n{margin-left:auto;font-size:12px;background:var(--ser);color:#fff;padding:1px 7px;border-radius:999px;font-weight:600}
+.nav .n.v{background:var(--pos)}
+.db-side .org{margin-top:auto;border-top:1px solid var(--ink2);padding:14px 8px 0;font-size:13px;color:var(--mist);line-height:1.4}
+.db-side .org b{color:#fff;font-weight:500;display:block}
+.db-main{display:grid;grid-template-rows:auto auto 1fr;min-width:0}
+.db-top{display:flex;align-items:center;gap:16px;padding:16px 24px;border-bottom:1px solid var(--line);background:#fff}
+.db-top h1{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:24px;letter-spacing:-.01em}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--minor);font-weight:500}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--minor);box-shadow:0 0 0 0 rgba(31,122,82,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(31,122,82,0)}100%{box-shadow:0 0 0 0 rgba(31,122,82,0)}}
+.db-search{margin-left:auto;display:flex;align-items:center;gap:8px;height:40px;width:300px;border:1px solid var(--line);border-radius:10px;padding:0 12px;color:var(--slate);font-size:14px;background:var(--salt)}
+.areas{display:flex;background:var(--salt);border-radius:10px;padding:3px;font-size:13.5px;border:1px solid var(--line)}
+.areas span{padding:6px 12px;border-radius:8px;color:var(--slate)}
+.areas .on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(13,46,54,.12)}
+.db-date{font-size:13px;color:var(--slate)}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-bottom:1px solid var(--line)}
+.kpi{padding:14px 24px;border-right:1px solid var(--line);display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 12px}
+.kpi:last-child{border-right:0}
+.kpi .l{grid-column:1/-1;font-size:13px;color:var(--slate)}
+.kpi b{font-family:var(--display);font-stretch:118%;font-weight:800;font-size:34px;line-height:1;letter-spacing:-.02em}
+.kpi b small{font-size:18px;font-weight:700;margin-left:2px}
+.kpi .d{grid-column:1/-1;font-size:12.5px;color:var(--minor);display:flex;align-items:center;gap:4px}
+.kpi .d.bad{color:var(--ser-text)}
+.kpi .d [data-lucide]{width:14px;height:14px}
+.kpi svg.spark{width:110px;height:34px}
+
+.db-grid{display:grid;grid-template-columns:348px 1fr 364px;min-height:0}
+.feed{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:#fff}
+.feed-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px}
+.feed-h h2{font-size:16px;font-weight:600}
+.feed-f{display:flex;gap:6px;padding:0 16px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ff{font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--slate);display:inline-flex;gap:5px;align-items:center}
+.ff.on{border-color:var(--ink);color:var(--ink);font-weight:600}
+.ff i.sw{width:8px;height:8px;border-radius:2px;display:inline-block}
+.items{overflow:hidden}
+.it{display:grid;grid-template-columns:4px 52px 1fr;gap:12px;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);position:relative}
+.it.sel{background:var(--foam-tint)}
+.it .bar{border-radius:0 3px 3px 0}
+.it .th{width:52px;height:52px;border-radius:10px;overflow:hidden}
+.it .t{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600;line-height:1.3}
+.it .t time{font-weight:400;font-size:12px;color:var(--slate);white-space:nowrap}
+.it .p{font-size:12.5px;color:var(--slate);margin:1px 0 6px}
+.it .b{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.it .chip{height:22px;font-size:11.5px;padding:0 7px;border-radius:5px}
+.it .chip [data-lucide]{width:12px;height:12px}
+.src{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 7px;border-radius:5px;font-size:11.5px;font-weight:500;border:1px solid currentColor}
+.src [data-lucide]{width:12px;height:12px;stroke-width:2.2}
+.src-app{color:var(--ink)}
+.src-wa{color:var(--wa)}
+.src-sat{color:var(--pos)}
+.stt{font-size:11.5px;color:var(--slate);display:inline-flex;align-items:center;gap:4px}
+.stt [data-lucide]{width:12px;height:12px}
+.new{font-size:11px;font-weight:700;color:#fff;background:var(--ser);border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px}
+
+.center{display:grid;grid-template-rows:1fr 286px;min-height:0;min-width:0}
+.mapp{position:relative;overflow:hidden;background:var(--sea)}
+.mapp svg.base{position:absolute;inset:0;width:100%;height:100%}
+.map-ctl{position:absolute;right:14px;top:14px;display:grid;gap:8px}
+.map-ctl button{width:38px;height:38px;border-radius:10px;background:#fff;display:grid;place-items:center;box-shadow:var(--float)}
+.legend{position:absolute;right:64px;top:14px;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:var(--float);font-size:12px;display:grid;gap:5px}
+.legend b{font-size:12.5px;font-weight:600}
+.legend div{display:flex;gap:7px;align-items:center}
+.legend svg{width:12px;height:12px}
+.layers{position:absolute;left:14px;bottom:14px;display:flex;gap:6px}
+.layers span{background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;box-shadow:var(--float);display:flex;gap:6px;align-items:center}
+.layers span.on{background:var(--ink);color:#fff}
+.layers [data-lucide]{width:14px;height:14px}
+
+.sat{background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;min-height:0}
+.sat-view{position:relative;background:#3a4246;overflow:hidden}
+.sat-view svg{position:absolute;inset:0;width:100%;height:100%}
+.sat-flag{position:absolute;left:10px;top:10px;white-space:nowrap;background:var(--pos);color:#fff;font-size:12px;font-weight:600;padding:5px 9px;border-radius:6px;display:flex;gap:6px;align-items:center;box-shadow:var(--float)}
+.sat-flag [data-lucide]{width:14px;height:14px}
+.sat-src{position:absolute;left:10px;bottom:8px;font-size:11px;color:#d6dde0}
+.sat-info{padding:14px 16px;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.sat-info h3{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.sat-info h3 [data-lucide]{color:var(--pos)}
+.sat-info p{color:var(--slate);line-height:1.45}
+.scrub{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:center}
+.scrub button{width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+.scrub button [data-lucide]{width:15px;height:15px}
+.track{position:relative;height:30px}
+.track .ln{position:absolute;left:0;right:0;top:9px;height:4px;border-radius:4px;background:var(--line)}
+.track .fill{position:absolute;left:0;top:9px;height:4px;border-radius:4px;background:var(--pos);width:0}
+.track .tk{position:absolute;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--pos);transform:translateX(-50%)}
+.track .tl{position:absolute;top:18px;font-size:10.5px;color:var(--slate);transform:translateX(-50%);white-space:nowrap}
+.sat-info .btn{height:38px;font-size:13.5px;border-radius:10px}
+
+.detail{border-left:1px solid var(--line);background:#fff;display:flex;flex-direction:column;min-height:0}
+.dt-h{padding:14px 18px 10px;display:flex;justify-content:space-between;align-items:flex-start}
+.dt-h .ref{font-size:20px}
+.dt-h p{font-size:13px;color:var(--slate)}
+.dt-photo{margin:0 18px;height:156px;border-radius:14px;overflow:hidden;position:relative}
+.dt-photo .ba-lbl{left:8px}
+.dt-body{padding:12px 18px;display:grid;gap:12px;font-size:13.5px}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:6px 10px}
+.kv dt{color:var(--slate)}
+.kv dd{font-variant-numeric:tabular-nums}
+.ai-tags{display:flex;flex-wrap:wrap;gap:6px}
+.ai-tags span{font-size:12.5px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;display:inline-flex;gap:6px;align-items:center}
+.ai-tags span em{font-style:normal;color:var(--slate);font-size:11.5px}
+.assign{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px}
+.assign .sel{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--ink);border-radius:10px;padding:8px 10px}
+.assign .sel b{font-weight:600}
+.assign .sel small{display:block;color:var(--slate);font-size:12px}
+.dt-actions{margin-top:auto;padding:12px 18px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid var(--line)}
+.dt-actions .btn{height:44px;font-size:14px;border-radius:10px}
+.dt-actions .note{grid-column:1/-1;font-size:12px;color:var(--slate);display:flex;gap:6px;align-items:center}
+.dt-actions .note [data-lucide]{width:14px;height:14px}
+
+/* ---------- WhatsApp mock (generic chat UI, no logos) ---------- */
+.wa{background:#EFE9E1}
+.wa-head{flex:none;background:#0F4C45;color:#fff;display:flex;align-items:center;gap:10px;padding:2px 12px 10px;margin-top:-44px;padding-top:48px}
+.wa-head .av{width:36px;height:36px;border-radius:50%;overflow:hidden;background:var(--ink)}
+.wa-head b{font-size:15px;font-weight:600;display:flex;align-items:center;gap:4px}
+.wa-head b [data-lucide]{width:14px;height:14px;color:var(--foam)}
+.wa-head span{font-size:11.5px;color:#cfe3df}
+.wa-body{flex:1;padding:10px 10px 12px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;font-size:13px;line-height:1.38;background-image:radial-gradient(rgba(13,46,54,.05) 1px,transparent 1px);background-size:14px 14px}
+.wa-body{min-height:0}
+.wa-body > *{flex:none}
+.msg{max-width:84%;padding:6px 9px 4px;border-radius:10px;position:relative;box-shadow:0 1px .5px rgba(0,0,0,.12)}
+.msg.in{background:#fff;align-self:flex-start;border-top-left-radius:3px}
+.msg.out{background:#D7F3D0;align-self:flex-end;border-top-right-radius:3px}
+.msg time{display:block;text-align:right;font-size:10.5px;color:#6b7c80;margin-top:1px}
+.msg.img{padding:3px}
+.msg.img .photo{width:170px;height:118px;border-radius:8px}
+.msg .locm{width:170px;height:84px;border-radius:8px;overflow:hidden;position:relative}
+.msg .locm svg{width:100%;height:100%}
+.msg .loct{font-size:12.5px;padding:4px 4px 0;font-weight:500}
+.msg .refb{font-family:var(--display);font-stretch:112%;font-weight:700}
+.daysep{align-self:center;background:#E1F0F3;color:#3c5a60;font-size:11px;padding:3px 10px;border-radius:7px;margin:4px 0}
+.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:8px 12px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9bb;animation:qd 1.4s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+.wa-input{flex:none;display:flex;gap:6px;align-items:center;padding:8px 8px 22px}
+.wa-input div{flex:1;height:40px;border-radius:999px;background:#fff;display:flex;align-items:center;gap:8px;padding:0 12px;color:#8a9a9e;font-size:14px}
+.wa-input div [data-lucide]{width:18px;height:18px}
+.wa-input button{width:40px;height:40px;border-radius:50%;background:#0F4C45;color:#fff;display:grid;place-items:center}
+.wa.rtl .msg.in{border-top-left-radius:10px;border-top-right-radius:3px}
+.wa.rtl .msg.out{border-top-right-radius:10px;border-top-left-radius:3px}
+.wa.rtl .msg time{text-align:left}
+.wa.rtl .wa-body{line-height:1.6}
+
+/* ---------- Tokens section ---------- */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.sw div{height:72px}
+.sw p{padding:8px 12px;font-size:13px;line-height:1.35}
+.sw p b{display:block;font-weight:600}
+.sw p span{color:var(--slate);font-variant-numeric:tabular-nums}
+.sev-scale{display:grid;grid-template-columns:repeat(5,1fr);border-radius:16px;overflow:hidden;margin-top:16px}
+.sev-scale div{padding:14px;display:grid;gap:6px;font-size:13px}
+.sev-scale b{font-size:15px;font-weight:600;display:flex;gap:6px;align-items:center}
+.type-spec{display:grid;gap:16px;margin-top:24px;grid-template-columns:1fr}
+.type-spec .card{padding:20px}
+.type-spec .a{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:40px;line-height:1.05;letter-spacing:-.02em}
+.type-spec .b{font-size:17px;max-width:52ch}
+.type-spec .c{font-size:22px;direction:rtl;line-height:1.7}
+.type-spec small{display:block;color:var(--slate);font-size:13px;margin-top:8px}
+@media (min-width:900px){.type-spec{grid-template-columns:1.2fr 1fr 1fr}}
+@media (max-width:640px){.sev-scale{grid-template-columns:1fr 1fr}.sev-scale div:last-child{grid-column:1/-1}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--slate);font-size:14px;display:grid;gap:6px}
+footer code{font-size:13px;background:#fff;border:1px solid var(--line);padding:1px 6px;border-radius:5px}
+
+/* ---------- Proof of clean section ---------- */
+.vchk{margin:10px 16px 0;padding:4px 12px}
+.vchk .r{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.35}
+.vchk .r:last-child{border-bottom:0}
+.vchk .r [data-lucide]{color:var(--minor);width:18px;height:18px}
+.vchk .r b{display:block;font-weight:600;font-size:13.5px}
+.vchk .r span{color:var(--slate)}
+.vq{margin:10px 16px 0;font-family:var(--display);font-stretch:110%;font-weight:800;font-size:21px;line-height:1.15;letter-spacing:-.01em}
+.vsub{margin:6px 16px 0;font-size:13px;color:var(--slate);line-height:1.4}
+.vact{margin-top:auto;padding:0 16px 22px;display:grid;gap:6px}
+.vact .btn{height:46px}
+.vnote{text-align:center;font-size:12px;color:var(--slate)}
+.vlog{margin:12px 16px 0;padding:4px 12px}
+.vlog .act:last-child{border-bottom:0}
+.vlog .act b{color:var(--slate)}
+.vlog .act b.warn{color:var(--mod-text)}
+.notif{margin:10px 14px 0;background:rgba(255,255,255,.97);border-radius:18px;padding:12px 14px;box-shadow:var(--float);display:grid;gap:4px;position:relative;z-index:2}
+.notif .app{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--slate);font-weight:500}
+.notif .app [data-lucide]{width:14px;height:14px;color:var(--lagoon)}
+.notif b{font-size:14.5px;line-height:1.25}
+.notif p{font-size:13px;color:var(--slate);line-height:1.35}
+.lockhead{padding:14px 24px 6px;color:#fff;display:grid;gap:2px}
+.lockhead b{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:44px;line-height:1;letter-spacing:-.02em}
+.lockhead span{font-size:13px;color:var(--mist)}
+.mission{margin:26px 16px 0;display:grid;gap:8px}
+.mission .msrc{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rt{margin:10px 16px 0;padding:6px 12px}
+.rt .own{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.35}
+.rt .own:last-child{border-bottom:0}
+.rt .own [data-lucide]{color:var(--lagoon);width:18px;height:18px}
+.rt .own b{display:block;font-weight:600;font-size:13.5px}
+.rt .own span{color:var(--slate)}
+.merge{margin:0 16px;padding:2px 12px}
+.merge .near:last-child{border-bottom:0}
+.merge .t{font-size:13.5px;font-weight:600}
+.merge .m{font-size:12px;color:var(--slate)}
+#verify .screen > *{flex-shrink:0}
+.merge .near{padding:6px 0}
+.ticket{margin:8px 16px 0;padding:10px 12px;font-size:12.5px;line-height:1.45;color:var(--ink2);background:var(--salt);border:1px dashed var(--mist);border-radius:12px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .onb-mark .sw{stroke-dashoffset:0}.onb-mark .dot{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Shared SVG library: beach scenes, items, brand mark -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BCDDE6"/><stop offset="1" stop-color="#E7F2F1"/></linearGradient>
+    <linearGradient id="g-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E9FA6"/><stop offset="1" stop-color="#7FCBC6"/></linearGradient>
+    <linearGradient id="g-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDBD9B"/><stop offset=".25" stop-color="#E2D5B9"/><stop offset="1" stop-color="#EEE5D2"/></linearGradient>
+    <radialGradient id="h-ser"><stop offset="0" stop-color="#C2410C" stop-opacity=".55"/><stop offset="1" stop-color="#C2410C" stop-opacity="0"/></radialGradient>
+    <radialGradient id="h-mod"><stop offset="0" stop-color="#F2B21B" stop-opacity=".6"/><stop offset="1" stop-color="#F2B21B" stop-opacity="0"/></radialGradient>
+    <radialGradient id="h-haz"><stop offset="0" stop-color="#9F1239" stop-opacity=".5"/><stop offset="1" stop-color="#9F1239" stop-opacity="0"/></radialGradient>
+    <radialGradient id="h-min"><stop offset="0" stop-color="#1F7A52" stop-opacity=".45"/><stop offset="1" stop-color="#1F7A52" stop-opacity="0"/></radialGradient>
+    <filter id="f-sar" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 .55"/></feComponentTransfer>
+    </filter>
+    <filter id="f-blur"><feGaussianBlur stdDeviation="3"/></filter>
+    <pattern id="p-speck" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r=".9" fill="#B9A783"/><circle cx="10" cy="11" r=".7" fill="#C9B894"/><circle cx="11" cy="3" r=".5" fill="#A8977A"/></pattern>
+
+    <!-- A plastic bottle, centred on its origin -->
+    <g id="bottle">
+      <rect x="-7" y="-17" width="14" height="34" rx="5" fill="#EAF6F8" fill-opacity=".9" stroke="#7EA9B2" stroke-width="1.2"/>
+      <rect x="-7" y="-5" width="14" height="8" fill="#9FD3DB" opacity=".7"/>
+      <rect x="-3.8" y="-24" width="7.6" height="8" rx="2" fill="#EAF6F8" stroke="#7EA9B2" stroke-width="1.1"/>
+      <rect x="-4.5" y="-28" width="9" height="5" rx="1.5" fill="#2D7DD2"/>
+      <path d="M-3.5 -13 v24" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+    </g>
+    <g id="wrapper"><path d="M-9 -4 l6 -5 7 3 6 -2 -1 8 -7 5 -8 -2z" fill="#E4573A" opacity=".85"/><path d="M-5 -2 l8 1" stroke="#fff" stroke-width="1.2"/></g>
+
+    <!-- Base beach photo: sky, sea, wet line, sand -->
+    <symbol id="beach" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+      <rect width="400" height="96" fill="url(#g-sky)"/>
+      <rect y="92" width="400" height="66" fill="url(#g-sea)"/>
+      <path d="M0 112 h400 M0 128 h400 M0 142 h400" stroke="#fff" stroke-opacity=".25" stroke-width="1.4"/>
+      <path d="M0 158 C60 150 110 166 170 158 S280 150 330 160 S390 156 400 157 V300 H0Z" fill="url(#g-sand)"/>
+      <path d="M0 158 C60 150 110 166 170 158 S280 150 330 160 S390 156 400 157" fill="none" stroke="#fff" stroke-width="3" opacity=".75"/>
+      <path d="M0 174 C70 168 120 182 190 175 S300 168 400 176" fill="none" stroke="#B5A27D" stroke-width="2" opacity=".5"/>
+      <rect y="160" width="400" height="140" fill="url(#p-speck)"/>
+    </symbol>
+
+    <symbol id="items-bottles" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+      <use href="#bottle" transform="translate(66 232) rotate(-72)"/>
+      <use href="#bottle" transform="translate(118 254) rotate(14)"/>
+      <use href="#bottle" transform="translate(160 214) rotate(82)"/>
+      <use href="#bottle" transform="translate(206 262) rotate(-28)"/>
+      <use href="#bottle" transform="translate(244 226) rotate(58)"/>
+      <use href="#bottle" transform="translate(292 250) rotate(-84)"/>
+      <use href="#bottle" transform="translate(334 214) rotate(22)"/>
+      <use href="#bottle" transform="translate(190 190) rotate(96) scale(.8)"/>
+      <use href="#bottle" transform="translate(104 196) rotate(-40) scale(.75)"/>
+      <use href="#bottle" transform="translate(360 268) rotate(70)"/>
+      <use href="#wrapper" transform="translate(140 236) rotate(20)"/>
+      <use href="#wrapper" transform="translate(270 200) rotate(-30) scale(.8)"/>
+      <use href="#wrapper" transform="translate(40 270) rotate(60) scale(.9)"/>
+    </symbol>
+
+    <symbol id="items-tar" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+      <path d="M0 160 C80 156 140 170 220 164 S340 158 400 166 V186 C320 182 240 192 160 186 S40 180 0 184Z" fill="#9C8C6E" opacity=".35"/>
+      <g fill="#1B1D21">
+        <ellipse cx="80" cy="198" rx="11" ry="7"/><ellipse cx="128" cy="214" rx="7" ry="5"/><ellipse cx="174" cy="190" rx="14" ry="8"/>
+        <ellipse cx="214" cy="226" rx="9" ry="6"/><ellipse cx="256" cy="200" rx="6" ry="4"/><ellipse cx="300" cy="232" rx="12" ry="7"/>
+        <ellipse cx="338" cy="196" rx="8" ry="5"/><ellipse cx="60" cy="246" rx="6" ry="4"/><ellipse cx="236" cy="258" rx="10" ry="6"/>
+        <ellipse cx="150" cy="262" rx="5" ry="3.5"/><ellipse cx="370" cy="244" rx="7" ry="4.5"/><ellipse cx="190" cy="240" rx="4" ry="3"/>
+      </g>
+      <g fill="#fff" opacity=".35"><ellipse cx="170" cy="187" rx="5" ry="2"/><ellipse cx="296" cy="229" rx="4" ry="1.6"/><ellipse cx="77" cy="195" rx="4" ry="1.5"/></g>
+    </symbol>
+
+    <symbol id="items-clean" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="#C9B793" stroke-width="2" opacity=".7">
+        <path d="M0 200 C100 194 200 206 400 198"/><path d="M0 222 C100 216 200 228 400 220"/><path d="M0 244 C100 238 200 250 400 242"/><path d="M0 266 C100 260 200 272 400 264"/>
+      </g>
+    </symbol>
+
+    <symbol id="items-net" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+      <g stroke="#2F6B4F" stroke-width="2.2" fill="none" opacity=".9">
+        <path d="M40 200 C120 180 200 230 300 205 S380 240 390 250"/>
+        <path d="M60 230 C140 210 220 260 320 236"/>
+        <path d="M80 190 L110 250 M130 186 L150 252 M180 196 L196 256 M230 206 L240 258 M280 206 L290 250 M330 214 L336 250"/>
+      </g>
+      <circle cx="120" cy="214" r="7" fill="#F2B21B"/><circle cx="262" cy="230" r="7" fill="#F2B21B"/>
+    </symbol>
+
+    <symbol id="items-bags" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+      <path d="M120 250 q-30 -60 20 -70 q10 -14 22 0 q44 8 22 70z" fill="#2B3236"/>
+      <path d="M200 262 q-26 -50 18 -60 q10 -12 20 0 q38 8 18 60z" fill="#3A4247"/>
+      <path d="M250 250 h60 l-6 -36 h-48z" fill="#B9B4A8"/>
+      <path d="M85 262 q-14 -30 10 -36 q22 4 14 36z" fill="#E8EEF0" opacity=".9"/>
+    </symbol>
+
+    <!-- Brand mark -->
+    <symbol id="mark" viewBox="0 0 96 96">
+      <rect x="4" y="4" width="88" height="88" rx="24" fill="#0D2E36"/>
+      <path d="M14 70 C 30 64, 44 74, 60 68 S 82 64, 84 66" fill="none" stroke="#1C4550" stroke-width="5" stroke-linecap="round"/>
+      <path d="M20 72 Q 38 40 76 32" fill="none" stroke="#5CD6C8" stroke-width="8" stroke-linecap="round"/>
+      <path d="M20 72 Q 44 52 76 50" fill="none" stroke="#5CD6C8" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+      <path d="M20 72 Q 48 66 76 68" fill="none" stroke="#5CD6C8" stroke-width="8" stroke-linecap="round" opacity=".42"/>
+      <circle cx="72" cy="17" r="6.5" fill="#fff"/>
+    </symbol>
+    <symbol id="sweep" viewBox="0 0 40 40">
+      <path d="M6 32 Q 13 16 32 12" fill="none" stroke="#5CD6C8" stroke-width="4" stroke-linecap="round"/>
+      <path d="M6 32 Q 17 23 32 22" fill="none" stroke="#5CD6C8" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+      <path d="M6 32 Q 19 30 32 31" fill="none" stroke="#5CD6C8" stroke-width="4" stroke-linecap="round" opacity=".42"/>
+      <circle cx="31" cy="5" r="3" fill="#fff"/>
+    </symbol>
+
+    <!-- Severity pin shapes -->
+    <g id="pin-minor"><circle r="8" fill="#1F7A52" stroke="#fff" stroke-width="2.5"/></g>
+    <g id="pin-mod"><path d="M0 -10 L10 8 H-10Z" fill="#F2B21B" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></g>
+    <g id="pin-ser"><path d="M0 -10 L10 0 L0 10 L-10 0Z" fill="#C2410C" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></g>
+    <g id="pin-haz"><path d="M-4.5 -10 H4.5 L10 -4.5 V4.5 L4.5 10 H-4.5 L-10 4.5 V-4.5Z" fill="#9F1239" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></g>
+  </defs>
+</svg>
+
+<div class="page">
+
+  <header class="intro">
+    <div style="display:grid;gap:20px">
+      <svg class="intro-logo" viewBox="0 0 360 96" role="img" aria-label="BroomUp">
+        <use href="#mark" width="96" height="96"/>
+        <text x="112" y="62" font-family="Archivo, sans-serif" font-size="42" font-weight="800" fill="#0D2E36" style="font-stretch:125%;letter-spacing:-.5px">broom<tspan fill="#0A7C7A">up</tspan></text>
+      </svg>
+      <h1>Spot it on the sand. Get it swept up.</h1>
+    </div>
+    <div style="display:grid;gap:18px">
+      <p>Beachgoers report pollution by app or WhatsApp, AI tags it, the right crew is sent, and the person who reported it confirms the beach is really clean. This tour covers the reporter app, proof of clean, the crew dashboard and the WhatsApp flow, set on Jumeirah Beach where we test and Al Mirfa and Marawah where it matters. Swipe sideways through each row. Screens marked Planned are designs for the next build; the rest runs in the app today.</p>
+      <nav class="jump" aria-label="Sections">
+        <a href="#app"><i data-lucide="smartphone"></i>Reporter app</a>
+        <a href="#verify"><i data-lucide="badge-check"></i>Proof of clean</a>
+        <a href="#dashboard"><i data-lucide="monitor"></i>Crew dashboard</a>
+        <a href="#whatsapp"><i data-lucide="message-circle"></i>WhatsApp flow</a>
+        <a href="#system"><i data-lucide="palette"></i>Colour and type</a>
+      </nav>
+    </div>
+  </header>
+  <svg class="tideline" viewBox="0 0 1400 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 C120 2 220 26 360 14 S600 2 740 14 S980 26 1120 14 S1320 4 1400 12" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+
+  <!-- ================= REPORTER APP ================= -->
+  <section class="sec" id="app">
+    <div class="sec-head">
+      <h2>Reporter app</h2>
+      <p>The report flow, in the order a beachgoer meets it. One thumb, bright sun, patchy signal.</p>
+      <span class="hint"><i data-lucide="move-horizontal"></i>Swipe or scroll the row</span>
+    </div>
+
+    <div class="rail">
+
+      <!-- 1 Onboarding -->
+      <figure>
+        <div class="phone"><div class="screen">
+          <div class="sbar on-dark"><span class="num">9:41</span><span class="island"></span><span class="ic"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+          <div class="onb-top">
+            <button class="onb-lang"><i data-lucide="languages"></i>العربية</button>
+            <svg class="onb-mark" viewBox="0 0 96 96" aria-hidden="true">
+              <path d="M14 70 C 30 64, 44 74, 60 68 S 82 64, 84 66" fill="none" stroke="#1C4550" stroke-width="5" stroke-linecap="round"/>
+              <path class="sw" d="M20 72 Q 38 40 76 32" fill="none" stroke="#5CD6C8" stroke-width="7" stroke-linecap="round"/>
+              <path class="sw" d="M20 72 Q 44 52 76 50" fill="none" stroke="#5CD6C8" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+              <path class="sw" d="M20 72 Q 48 66 76 68" fill="none" stroke="#5CD6C8" stroke-width="7" stroke-linecap="round" opacity=".42"/>
+              <circle class="dot" cx="72" cy="17" r="6" fill="#fff"/>
+            </svg>
+            <h3>See it.<br>Snap it.<br>Sweep it up.</h3>
+            <svg class="onb-wave" viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C40 6 80 30 130 18 S220 4 300 16 V34 H0Z" fill="#F2F6F5"/></svg>
+          </div>
+          <div class="onb-body">
+            <p>Report litter, oil and tar on UAE beaches. We send it to the crew who can clear it.</p>
+            <button class="btn btn-primary"><i data-lucide="phone"></i>Continue with phone</button>
+            <button class="btn btn-secondary"><i data-lucide="mail"></i>Continue with email</button>
+            <div class="uaepass"><span><i data-lucide="shield-check"></i>Link UAE PASS</span><span class="concept">Concept</span></div>
+            <p class="legal">You can report without an account. Points need one.</p>
+          </div>
+          <span class="homebar"></span>
+        </div></div>
+        <figcaption><span class="step">1</span><b>Welcome and sign in</b>Reporting works signed out; an account unlocks points. UAE PASS shown as a concept only.</figcaption>
+      </figure>
+
+      <!-- 2 Home map -->
+      <figure>
+        <div class="phone"><div class="screen">
+          <div class="sbar"><span class="num">9:41</span><span class="island"></span><span class="ic"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+          <div class="scroll">
+            <div class="map-full">
+              <svg viewBox="0 0 300 560" preserveAspectRatio="xMidYMid slice" aria-label="Map of reports near Jumeirah Public Beach">
+                <rect width="300" height="560" fill="#BFE3E0"/>
+                <path d="M0 60 L0 0 L0 0" fill="none"/>
+                <path d="M300 40 C262 96 236 112 206 160 S148 236 116 262 S44 318 0 338 V560 H300Z" fill="#EDEFEA"/>
+                <path d="M300 40 C262 96 236 112 206 160 S148 236 116 262 S44 318 0 338" fill="none" stroke="#E9DFCB" stroke-width="16"/>
+                <path d="M300 92 C272 140 250 160 224 200 S170 270 140 296 S70 350 20 374" fill="none" stroke="#fff" stroke-width="7"/>
+                <path d="M300 170 C270 220 240 250 210 290 S150 370 110 400 S40 450 0 470" fill="none" stroke="#fff" stroke-width="5"/>
+                <path d="M190 210 L260 330 M120 290 L170 400 M240 120 L300 230" stroke="#fff" stroke-width="3"/>
+                <text x="232" y="250" font-size="10" fill="#4B6870" font-family="Readex Pro, system-ui, sans-serif">Jumeirah</text>
+                <text x="90" y="355" font-size="10" fill="#4B6870" font-family="Readex Pro, system-ui, sans-serif">Umm Suqeim 1</text>
+                <text x="40" y="150" font-size="10" fill="#4B6870" font-family="Readex Pro, system-ui, sans-serif" font-style="italic">Arabian Gulf</text>
+                <text x="196" y="132" font-size="9.5" fill="#0D2E36" font-family="Readex Pro, system-ui, sans-serif" font-weight="600" transform="rotate(-48 196 132)">Jumeirah Public Beach</text>
+                <circle cx="168" cy="214" r="48" fill="url(#h-mod)"/>
+                <circle cx="96" cy="282" r="34" fill="url(#h-min)"/>
+                <use href="#pin-mod" x="176" y="206"/>
+                <use href="#pin-mod" x="150" y="228"/>
+                <use href="#pin-minor" x="98" y="280"/>
+                <use href="#pin-ser" x="238" y="128"/>
+                <use href="#pin-minor" x="60" y="312"/>
+                <circle cx="188" cy="244" r="22" fill="#5CD6C8" opacity=".25"/>
+                <circle cx="188" cy="244" r="8" fill="#0A7C7A" stroke="#fff" stroke-width="3"/>
+              </svg>
+            </div>
+            <div class="home-top" style="top:0">
+              <div class="loc-pill"><i data-lucide="map-pin"></i>Jumeirah Public Beach<small>Dubai</small></div>
+              <div class="round-btn"><i data-lucide="bell"></i><span class="badge"></span></div>
+            </div>
+            <div class="round-btn" style="position:absolute;right:12px;top:232px;z-index:2"><i data-lucide="locate-fixed"></i></div>
+            <div class="sheet">
+              <div class="grabber"></div>
+              <h4>Nearby, last 24 hours <small>5 reports</small></h4>
+              <div class="near">
+                <div class="th photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#beach"/><use href="#items-bottles"/></svg></div>
+                <div><div class="t">Plastic bottles, 14 found</div><div class="m"><span class="chip sev-mod" style="height:20px;font-size:11px;padding:0 6px"><i data-lucide="triangle"></i>Moderate</span><span>Crew on it</span></div></div>
+                <div class="dist num">220 m</div>
+              </div>
+              <div class="near">
+                <div class="th photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#beach"/><use href="#items-clean"/></svg></div>
+                <div><div class="t">Food wrappers</div><div class="m"><span class="chip sev-minor" style="height:20px;font-size:11px;padding:0 6px"><i data-lucide="circle"></i>Minor</span><span>Cleared 11:20</span></div></div>
+                <div class="dist num">640 m</div>
+              </div>
+            </div>
+          </div>
+          <nav class="tabs">
+            <span class="tab on"><i data-lucide="house"></i>Home</span>
+            <span class="tab"><i data-lucide="list-checks"></i>Reports</span>
+            <span class="report-btn"><span class="disc"><svg><use href="#sweep"/></svg></span>Report</span>
+            <span class="tab"><i data-lucide="wallet"></i>Points</span>
+            <span class="tab"><i data-lucide="user"></i>Profile</span>
+          </nav>
+          <span class="homebar"></span>
+        </div></div>
+        <figcaption><span class="step">2</span><b>Home map</b>Nearby reports by severity shape and colour, heat for clusters. The sweep button is always one tap away.</figcaption>
+      </figure>
+
+      <!-- 3 Camera -->
+      <figure>
+        <div class="phone"><div class="screen cam">
+          <div class="sbar on-dark"><span class="num">9:42</span><span class="island"></span><span class="ic"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+          <div class="photo" style="position:absolute;inset:0"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" style="height:100%"><use href="#beach"/><use href="#items-bottles"/></svg></div>
+          <div class="cam-top"><span class="cam-ic"><i data-lucide="x"></i></span><span class="cam-ic"><i data-lucide="zap"></i></span></div>
+          <div class="cam-hint">Fit the litter inside the frame</div>
+          <div class="guide"><i></i><i></i><i></i><i></i><span class="scanline"></span></div>
+          <div class="gps"><i data-lucide="locate-fixed"></i><span class="num">GPS locked, ±6 m</span></div>
+          <div class="cam-tray">
+            <span class="thumb photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#beach"/><use href="#items-tar"/></svg></span>
+            <span class="shutter" aria-label="Take photo"><i></i></span>
+            <span class="cam-ic cam-flip" style="justify-self:end" aria-label="Switch camera"><i data-lucide="switch-camera"></i></span>
+          </div>
+          <div class="cam-mode"><b>Photo</b><span>Gallery</span></div>
+          <span class="homebar light"></span>
+        </div></div>
+        <figcaption><span class="step">3</span><b>Capture</b>Guide frame, GPS lock shown before the shot. Gallery import keeps the original photo location.</figcaption>
+      </figure>
+
+      <!-- 4 AI result -->
+      <figure>
+        <div class="phone"><div class="screen">
+          <div class="sbar on-dark"><span class="num">9:42</span><span class="island"></span><span class="ic"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+          <div class="ai-photo photo">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+              <use href="#beach"/><use href="#items-bottles"/>
+              <g fill="none" stroke="#5CD6C8" stroke-width="2.5">
+                <rect x="40" y="214" width="54" height="36" rx="4"/><rect x="100" y="226" width="38" height="56" rx="4"/>
+                <rect x="132" y="198" width="56" height="34" rx="4"/><rect x="186" y="236" width="42" height="52" rx="4"/>
+                <rect x="220" y="204" width="50" height="46" rx="4"/><rect x="264" y="232" width="56" height="34" rx="4"/>
+                <rect x="314" y="190" width="40" height="52" rx="4"/>
+              </g>
+              <g font-family="Readex Pro, system-ui, sans-serif" font-size="11" font-weight="600">
+                <rect x="40" y="200" width="70" height="15" rx="3" fill="#5CD6C8"/><text x="45" y="211" fill="#0D2E36">bottle 0.94</text>
+                <rect x="314" y="176" width="70" height="15" rx="3" fill="#5CD6C8"/><text x="319" y="187" fill="#0D2E36">bottle 0.91</text>
+              </g>
+            </svg>
+          </div>
+          <span class="ai-back cam-ic" style="color:#fff"><i data-lucide="chevron-left"></i></span>
+          <div class="ai-sheet">
+            <div class="ai-kicker"><i data-lucide="scan-line"></i>Checked in 2.1 seconds. Is this right?</div>
+            <div class="ai-title">Plastic bottles on the tideline</div>
+            <div class="ai-row"><span class="chip sev-mod"><i data-lucide="triangle"></i>Moderate</span><span class="chip" style="background:var(--salt);color:var(--slate)"><i data-lucide="clock"></i>Today 09:42</span></div>
+            <div class="tags">
+              <div class="tag"><span class="ico"><i data-lucide="milk"></i></span>Plastic bottle<span class="cnt num">14</span><span class="conf num">92%</span></div>
+              <div class="tag"><span class="ico"><i data-lucide="trash-2"></i></span>Food wrapper<span class="cnt num">3</span><span class="conf num">71%</span></div>
+            </div>
+            <div class="loc-line"><i data-lucide="map-pin"></i><div>Jumeirah Public Beach, Dubai<div class="coords">25.2286° N, 55.2578° E</div></div></div>
+            <div class="pts-note"><i data-lucide="sparkles"></i>40 points once a crew verifies it</div>
+            <div class="ai-actions">
+              <button class="btn btn-secondary" aria-label="Edit details"><i data-lucide="pencil"></i></button>
+              <button class="btn btn-primary"><i data-lucide="send"></i>Send report</button>
+            </div>
+          </div>
+          <span class="homebar"></span>
+        </div></div>
+        <figcaption><span class="step">4</span><b>AI check and confirm</b>Type, severity and bottle count with confidence. The reporter confirms or edits; nothing is sent without a tap.</figcaption>
+      </figure>
+
+      <!-- 5 Offline -->
+      <figure>
+        <div class="phone"><div class="screen">
+          <div class="sbar"><span class="num">14:32</span><span class="island"></span><span class="ic"><i data-lucide="signal-zero"></i><i data-lucide="wifi-off"></i><i data-lucide="battery-medium"></i></span></div>
+          <div class="off-banner"><i data-lucide="cloud-off"></i>No signal. Reports are saved on this phone.</div>
+          <div class="off-body">
+            <svg class="off-illu" viewBox="0 0 96 96" aria-hidden="true">
+              <circle cx="48" cy="48" r="46" fill="#DDF5F1"/>
+              <path d="M18 62 C30 56 40 66 52 60 S72 56 80 59" fill="none" stroke="#9FB9BF" stroke-width="3" stroke-linecap="round"/>
+              <path d="M24 64 Q 36 40 66 34" fill="none" stroke="#0A7C7A" stroke-width="5" stroke-linecap="round"/>
+              <path d="M24 64 Q 40 50 66 48" fill="none" stroke="#0A7C7A" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+              <circle cx="66" cy="22" r="5" fill="#0D2E36"/>
+            </svg>
+            <h3>Saved. It will send when you're back in range.</h3>
+            <p>No signal at Al Mirfa Beach right now. Your photo, location and time are stored, so the report stays accurate.</p>
+            <div class="card queue">
+              <div class="th photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#beach"/><use href="#items-tar"/></svg></div>
+              <div>
+                <div class="t">Tar balls</div>
+                <span class="chip sev-ser" style="height:22px;font-size:11.5px;margin-top:4px"><i data-lucide="diamond"></i>Serious</span>
+                <div class="q-status"><span class="q-dots"><i></i><i></i><i></i></span>Waiting for signal, 1 of 1</div>
+              </div>
+            </div>
+            <div class="saved-list">
+              <div><i data-lucide="check"></i><span class="num">24.1043° N, 53.4417° E captured</span></div>
+              <div><i data-lucide="check"></i>Photo taken 14:31, stored on phone</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <button class="btn btn-secondary btn-sm" style="width:100%"><i data-lucide="refresh-cw"></i>Try now</button>
+              <button class="btn btn-primary btn-sm" style="width:100%">Back to map</button>
+            </div>
+          </div>
+          <span class="homebar"></span>
+        </div></div>
+        <figcaption><span class="step">5</span><b>Offline queue</b>AI check runs once online. GPS and timestamp are captured on the phone, so a late send is still precise.</figcaption>
+      </figure>
+
+      <!-- 6 Report status -->
+      <figure>
+        <div class="phone"><div class="screen">
+          <div class="sbar"><span class="num">13:50</span><span class="island"></span><span class="ic"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+          <div class="hdr"><span class="back"><i data-lucide="chevron-left"></i></span><div><h3 class="ref">BU-2187</h3><div class="sub">Plastic bottles, Jumeirah Public Beach</div></div></div>
+          <div class="ba">
+            <div class="photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#beach"/><use href="#items-bottles"/></svg></div>
+            <div class="photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#beach"/><use href="#items-clean"/></svg></div>
+            <span class="ba-lbl" style="left:8px">Before 09:42</span><span class="ba-lbl" style="left:calc(50% + 8px)">After 13:48</span>
+          </div>
+          <div class="st-meta"><span class="chip sev-mod"><i data-lucide="triangle"></i>Moderate</span><span class="chip sev-minor"><i data-lucide="sparkles"></i>Cleared</span></div>
+          <div class="timeline">
+            <svg class="tl" viewBox="0 0 40 300" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M20 12 C 15 60, 25 100, 20 150 S 15 240, 20 262" fill="none" stroke="#0A7C7A" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <div class="ev"><span class="node"><i data-lucide="send"></i></span><div class="t">Reported <time>09:42</time></div><div class="d">By you, from the app. 14 bottles detected.</div></div>
+            <div class="ev"><span class="node"><i data-lucide="badge-check"></i></span><div class="t">Verified <time>09:58</time></div><div class="d">Beach operations team confirmed the photo.</div></div>
+            <div class="ev"><span class="node"><i data-lucide="users"></i></span><div class="t">Crew assigned <time>10:15</time></div><div class="d">Crew J3, 2 people, 1.4 km away.</div></div>
+            <div class="ev done-last"><span class="node"><i data-lucide="sparkles"></i></span><div class="t">Cleared <time>13:48</time></div><div class="d">16 items, 2.1 kg removed. Time to clear: 4 h 06 m.</div></div>
+          </div>
+          <div class="earn"><i data-lucide="sparkles"></i><span><b class="num">+60</b> points added: 40 verified, 20 cleared</span></div>
+          <span class="homebar"></span>
+        </div></div>
+        <figcaption><span class="step">6</span><b>Status timeline</b>The tideline rises from Reported to Cleared, with before and after photos from the crew.</figcaption>
+      </figure>
+
+      <!-- 7 Wallet -->
+      <figure>
+        <div class="phone"><div class="screen">
+          <div class="sbar"><span class="num">13:51</span><span class="island"></span><span class="ic"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+          <div class="hdr"><h3 style="font-family:var(--display);font-stretch:112%;font-weight:800;font-size:22px">Points</h3></div>
+          <div class="wallet-card">
+            <svg class="pattern" viewBox="0 0 270 176" preserveAspectRatio="none" aria-hidden="true">
+              <g fill="none" stroke="#1C4550" stroke-width="2">
+                <path d="M0 120 C40 108 80 132 130 118 S220 104 270 116"/><path d="M0 136 C40 124 80 148 130 134 S220 120 270 132"/>
+                <path d="M0 152 C40 140 80 164 130 150 S220 136 270 148"/><path d="M0 168 C40 156 80 180 130 166 S220 152 270 164"/>
+              </g>
+                    </svg>
+            <div class="wc-top"><span>BroomUp points</span><svg><use href="#sweep"/></svg></div>
+            <div class="wc-bal"><b class="num">1,240</b><span>points</span></div>
+            <div class="wc-foot"><span>Show at partner tills <span class="concept" style="background:transparent;color:var(--mist);border-color:var(--ink2)">Concept</span></span></div>
+          </div>
+          <div class="w-sec">
+            <h4>Spend them <a href="#">See all</a></h4>
+            <div class="rewards">
+              <div class="rw"><span class="ri"><i data-lucide="droplets"></i></span><b>Ma Hawa refill</b><span class="p num">300 pts</span></div>
+              <div class="rw"><span class="ri"><i data-lucide="coffee"></i></span><b>ZOOM coffee</b><span class="p num">250 pts</span></div>
+              <div class="rw"><span class="ri"><i data-lucide="shopping-basket"></i></span><b>Carrefour AED 10</b><span class="p num">800 pts</span></div>
+              <div class="rw dim"><span class="ri"><i data-lucide="recycle"></i></span><b>Tadweer Rewards</b><span class="concept" style="justify-self:start">Concept</span></div>
+            </div>
+          </div>
+          <div class="w-sec">
+            <h4>Recent</h4>
+            <div class="act"><span>BU-2187 cleared</span><b class="num">+20</b></div>
+            <div class="act"><span>BU-2187 verified</span><b class="num">+40</b></div>
+            <div class="act" style="border:0"><span style="color:var(--slate)">TAMM wallet link, future integration</span><span class="concept">Concept</span></div>
+          </div>
+          <span class="homebar"></span>
+        </div></div>
+        <figcaption><span class="step">7</span><b>Points wallet</b>Earned only on verified reports, funded by sponsors. Partner names are text labels for concepts, not live deals.</figcaption>
+      </figure>
+
+      <!-- 8 Profile -->
+      <figure>
+        <div class="phone"><div class="screen">
+          <div class="sbar"><span class="num">13:52</span><span class="island"></span><span class="ic"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+          <div class="pf-head"><span class="avatar">MK</span><div><b>Mariam K.</b><span>Reporting since Dec 2026</span></div></div>
+          <div class="pf-stats">
+            <div><b class="num">13</b><span>Reports</span></div>
+            <div><b class="num">11</b><span>Cleared</span></div>
+            <div><b class="num">186</b><span>Bottles</span></div>
+          </div>
+          <div class="group">
+            <div class="row"><i data-lucide="languages"></i>Language<span class="seg"><span class="on">EN</span><span>عربي</span></span></div>
+            <div class="row"><i data-lucide="bell"></i>Status updates<span class="r">Push<i data-lucide="chevron-right"></i></span></div>
+            <div class="row"><i data-lucide="map"></i>Offline map<span class="r num" style="white-space:nowrap">48 MB<i data-lucide="chevron-right"></i></span></div>
+          </div>
+          <div class="group">
+            <div class="row"><i data-lucide="shield-check"></i>UAE PASS<span class="r"><span class="concept">Concept</span></span></div>
+            <div class="row"><i data-lucide="scan-face"></i>Blur faces in photos<span class="switch" role="switch" aria-checked="true"></span></div>
+            <div class="row"><i data-lucide="share-2"></i>Share as open data<span class="switch" role="switch" aria-checked="true"></span></div>
+          </div>
+          <nav class="tabs" style="position:absolute;bottom:0;left:0;right:0">
+            <span class="tab"><i data-lucide="house"></i>Home</span>
+            <span class="tab"><i data-lucide="list-checks"></i>Reports</span>
+            <span class="report-btn"><span class="disc"><svg><use href="#sweep"/></svg></span>Report</span>
+            <span class="tab"><i data-lucide="wallet"></i>Points</span>
+            <span class="tab on"><i data-lucide="user"></i>Profile</span>
+          </nav>
+          <span class="homebar"></span>
+        </div></div>
+        <figcaption><span class="step">8</span><b>Profile and settings</b>Language switch, offline map download for remote beaches, face blur on by default.</figcaption>
+      </figure>
+
+      <!-- 9 Arabic RTL -->
+      <figure>
+        <div class="phone"><div class="screen rtl" lang="ar" dir="rtl">
+          <div class="sbar on-dark" dir="ltr"><span class="num">14:40</span><span class="island"></span><span class="ic"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+          <div class="ai-photo photo">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+              <use href="#beach"/><use href="#items-tar"/>
+              <g fill="none" stroke="#5CD6C8" stroke-width="2.5"><rect x="58" y="180" width="140" height="48" rx="5"/><rect x="200" y="184" width="160" height="64" rx="5"/></g>
+            </svg>
+          </div>
+          <span class="ai-back cam-ic" style="color:#fff"><i data-lucide="chevron-left" class="flip"></i></span>
+          <div class="ai-sheet">
+            <div class="ai-kicker"><i data-lucide="scan-line"></i>تم الفحص. هل هذا صحيح؟</div>
+            <div class="ai-title">كرات قار على الشاطئ</div>
+            <div class="ai-row"><span class="chip sev-ser"><i data-lucide="diamond"></i>خطير</span><span class="chip sev-haz"><i data-lucide="hand"></i>لا تلمسها</span></div>
+            <div class="tags">
+              <div class="tag"><span class="ico"><i data-lucide="circle-dot"></i></span>كرات قار<span class="cnt num">12+</span><span class="conf num">88%</span></div>
+              <div class="tag"><span class="ico"><i data-lucide="milk"></i></span>قارورة بلاستيكية<span class="cnt num">0</span><span class="conf num">-</span></div>
+            </div>
+            <div class="loc-line"><i data-lucide="map-pin"></i><div>شاطئ المرفأ، الظفرة<div class="coords" dir="ltr" style="text-align:right">24.1043° N, 53.4417° E</div></div></div>
+            <div class="ai-actions">
+              <button class="btn btn-secondary" aria-label="تعديل"><i data-lucide="pencil"></i></button>
+              <button class="btn btn-primary"><i data-lucide="send" class="flip"></i>إرسال البلاغ</button>
+            </div>
+          </div>
+          <span class="homebar"></span>
+        </div></div>
+        <figcaption><span class="step">9</span><b>Arabic, right to left</b>Same screen mirrored. Readex Pro carries both scripts; coordinates stay left to right. Hazard adds a safety chip.</figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+
+  <!-- ================= PROOF OF CLEAN ================= -->
+  <section class="sec" id="verify">
+    <div class="sec-head">
+      <h2>Proof of clean</h2>
+      <p>A closed ticket is not a clean beach. The person who reported it gets the last word, and a crew cannot close a report without an after photo taken at the same spot. When a satellite scan or a truck camera flags something, people nearby can confirm it on the ground before a crew is sent.</p>
+      <span class="hint"><i data-lucide="move-horizontal"></i>Designs for the next build, built on the after photo and routing rules already in the app</span>
+    </div>
+
+    <div class="rail">
+
+      <!-- 10 Confirm the cleanup -->
+      <figure>
+        <div class="phone"><div class="screen">
+          <div class="sbar"><span class="num">15:02</span><span class="island"></span><span class="ic"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+          <div class="hdr"><span class="back"><i data-lucide="chevron-left"></i></span><div><h3 class="ref">BU-2187</h3><div class="sub">Plastic bottles, Jumeirah Public Beach</div></div></div>
+          <div class="ba">
+            <div class="photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#beach"/><use href="#items-bottles"/></svg></div>
+            <div class="photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#beach"/><use href="#items-clean"/></svg></div>
+            <span class="ba-lbl" style="left:8px">Before 09:42</span><span class="ba-lbl" style="left:calc(50% + 8px)">After 13:48</span>
+          </div>
+          <div class="vq">Is the beach clean now?</div>
+          <div class="card vchk">
+            <div class="r"><i data-lucide="map-pin"></i><div><b>Same spot</b><span>After photo 6 m from the pin</span></div></div>
+            <div class="r"><i data-lucide="scan-line"></i><div><b>Same scene</b><span>Same shoreline and angle</span></div></div>
+            <div class="r"><i data-lucide="hash"></i><div><b>Litter count</b><span>14 items before, 0 after</span></div></div>
+          </div>
+          <div class="vact">
+            <button class="btn btn-primary"><i data-lucide="circle-check"></i>Yes, it's clean</button>
+            <button class="btn btn-secondary"><i data-lucide="rotate-ccw"></i>It's still there</button>
+            <div class="vnote">No reply in 48 hours: people nearby are asked instead.</div>
+          </div>
+          <span class="homebar"></span>
+        </div></div>
+        <figcaption><span class="step">10</span><b>Confirm the cleanup</b>The app checks the crew photo first: same place, same scene, fewer items. Then the reporter confirms or reopens. <span class="concept">Planned</span></figcaption>
+      </figure>
+
+      <!-- 11 Reopened -->
+      <figure>
+        <div class="phone"><div class="screen">
+          <div class="sbar"><span class="num">15:03</span><span class="island"></span><span class="ic"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+          <div class="hdr"><span class="back"><i data-lucide="chevron-left"></i></span><div><h3 class="ref">BU-2190</h3><div class="sub">Tar balls, Al Mirfa Beach</div></div></div>
+          <div class="ba">
+            <div class="photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#beach"/><use href="#items-clean"/></svg></div>
+            <div class="photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#beach"/><use href="#items-tar"/></svg></div>
+            <span class="ba-lbl" style="left:8px">Crew after 13:48</span><span class="ba-lbl" style="left:calc(50% + 8px)">Your photo 15:02</span>
+          </div>
+          <div class="st-meta" style="margin-top:12px"><span class="chip sev-ser"><i data-lucide="diamond"></i>Serious</span><span class="chip sev-mod"><i data-lucide="rotate-ccw"></i>Reopened</span></div>
+          <div class="card vlog">
+            <div class="act"><span>Cleared by crew</span><b class="num">13:48</b></div>
+            <div class="act"><span>You said it's still there</span><b class="warn num">15:02</b></div>
+            <div class="act"><span>Back with Crew J3</span><b class="num">15:10</b></div>
+          </div>
+          <div class="vsub">The crew sees your photo with a pin on it. This zone's clean score does not count the first closure.</div>
+          <div class="vact">
+            <button class="btn btn-secondary"><i data-lucide="camera"></i>Add another photo</button>
+          </div>
+          <span class="homebar"></span>
+        </div></div>
+        <figcaption><span class="step">11</span><b>Reopen with proof</b>If the tar is still there, one tap sends it back to the crew with the reporter's photo. A closure that does not hold never counts. <span class="concept">Planned</span></figcaption>
+      </figure>
+
+      <!-- 12 Ground truth mission -->
+      <figure>
+        <div class="phone"><div class="screen" style="background:linear-gradient(180deg,var(--ink) 0,var(--ink2) 300px,var(--salt) 300px)">
+          <div class="sbar on-dark"><span class="num">16:20</span><span class="island"></span><span class="ic"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+          <div class="lockhead"><b class="num">16:20</b><span>Thursday 10 December</span></div>
+          <div class="notif">
+            <div class="app"><i data-lucide="waves"></i>BroomUp<span style="margin-left:auto">now</span></div>
+            <b>Possible oil sheen, 1.2 km from you</b>
+            <p>A satellite scan flagged the water off Al Mirfa Beach. Can you check from the shore?</p>
+          </div>
+          <div class="mission">
+            <div class="msrc"><span class="chip sev-haz"><i data-lucide="hand"></i>Do not touch</span></div>
+            <div class="vq" style="margin:2px 0 0">Do you see a dark sheen or tar?</div>
+            <div class="vsub" style="margin:0">Stay on the sand. Your answer decides whether a crew is sent.</div>
+          </div>
+          <div class="vact">
+            <button class="btn btn-primary"><i data-lucide="camera"></i>Yes, take a photo</button>
+            <button class="btn btn-secondary"><i data-lucide="eye-off"></i>No, it looks clear</button>
+            <div class="vnote">Can't get there? Dismiss. Alert source is simulated in the demo.</div>
+          </div>
+          <span class="homebar"></span>
+        </div></div>
+        <figcaption><span class="step">12</span><b>Check an alert on the ground</b>Satellites and truck cameras find big sites but not every shoreline. People nearby confirm or reject the alert, and rejections feed back as false positives. <span class="concept">Planned</span></figcaption>
+      </figure>
+
+      <!-- 13 Incident merge and routing -->
+      <figure>
+        <div class="phone"><div class="screen">
+          <div class="sbar"><span class="num">16:41</span><span class="island"></span><span class="ic"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+          <div class="hdr"><span class="back"><i data-lucide="chevron-left"></i></span><div><h3 class="ref">Incident I-0412</h3><div class="sub">3 reports merged, Al Mirfa Beach</div></div></div>
+          <div class="st-meta"><span class="chip sev-ser"><i data-lucide="diamond"></i>Serious</span><span class="chip" style="background:var(--salt);color:var(--slate)"><i data-lucide="layers"></i>3 reports, 1 incident</span></div>
+          <div class="card merge" style="margin-top:8px">
+            <div class="near"><div class="th photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#beach"/><use href="#items-tar"/></svg></div><div><div class="t">BU-2201</div><div class="m">App, 09:12</div></div><div class="dist num">0 m</div></div>
+            <div class="near"><div class="th photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#beach"/><use href="#items-tar"/></svg></div><div><div class="t">BU-2204</div><div class="m">WhatsApp, 10:40</div></div><div class="dist num">30 m</div></div>
+            <div class="near"><div class="th photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#beach"/><use href="#items-tar"/></svg></div><div><div class="t">BU-2209</div><div class="m">App, 12:05</div></div><div class="dist num">45 m</div></div>
+          </div>
+          <div class="card rt">
+            <div class="own"><i data-lucide="building-2"></i><div><b>Al Dhafra Region Municipality</b><span>Owner: public beach, serious tar</span></div></div>
+            <div class="own"><i data-lucide="shield-check"></i><div><b>EAD, copied</b><span>Inside the Marawah buffer zone</span></div></div>
+          </div>
+          <div class="ticket">Ticket, English and Arabic: tar balls, 12 or more, Al Mirfa Beach. 3 reports since 09:12. Do not touch.</div>
+          <div class="vact">
+            <button class="btn btn-primary"><i data-lucide="send"></i>Send to crew</button>
+            <div class="vnote">Concept: no authority is connected yet.</div>
+          </div>
+          <span class="homebar"></span>
+        </div></div>
+        <figcaption><span class="step">13</span><b>One incident, one owner</b>Reports of the same pile merge. Routing rules pick the owner and who is copied, and write a ticket the crew can use. Today the rules run, but no authority receives anything. <span class="concept">Planned</span></figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ================= DASHBOARD ================= -->
+  <section class="sec" id="dashboard">
+    <div class="sec-head">
+      <h2>Crew dashboard</h2>
+      <p>What an Al Dhafra operations lead keeps open all day: what came in, where it clusters, who is on it, and how fast it gets cleared.</p>
+      <span class="hint"><i data-lucide="move-horizontal"></i>Desktop layout at 1440 px; scroll sideways on a phone</span>
+    </div>
+    <div class="db-wrap">
+      <div class="db">
+        <aside class="db-side">
+          <div class="lg"><svg><use href="#mark"/></svg><b>broom<span>up</span></b></div>
+          <span class="nav on"><i data-lucide="radio"></i>Live feed<span class="n">5 new</span></span>
+          <span class="nav"><i data-lucide="map"></i>Map</span>
+          <span class="nav"><i data-lucide="users"></i>Crews</span>
+          <span class="nav"><i data-lucide="satellite"></i>Satellite watch<span class="n v">1</span></span>
+          <span class="nav"><i data-lucide="archive"></i>All reports</span>
+          <span class="nav"><i data-lucide="chart-line"></i>Impact</span>
+          <span class="nav"><i data-lucide="settings"></i>Settings</span>
+          <div class="org"><b>Al Dhafra coastal operations</b>Demo workspace. 4 crews on shift.</div>
+        </aside>
+        <div class="db-main">
+          <div class="db-top">
+            <h1>Live operations</h1>
+            <span class="live"><i></i>Live</span>
+            <div class="areas"><span class="on">All coast</span><span>Al Mirfa</span><span>Marawah</span><span>Jumeirah test site</span></div>
+            <div class="db-search"><i data-lucide="search"></i>Search reference, place or crew</div>
+            <span class="db-date num">Sun 27 Dec 2026, 10:42</span>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><span class="l">Open reports</span><b class="num">23</b>
+              <svg class="spark" viewBox="0 0 110 34"><polyline points="0,26 14,22 28,24 42,18 56,20 70,14 84,16 98,10 110,12" fill="none" stroke="#0D2E36" stroke-width="2"/></svg>
+              <span class="d bad"><i data-lucide="trending-up"></i>5 more since 06:00</span></div>
+            <div class="kpi"><span class="l">Median time to clear</span><b class="num">6<small>h</small> 40<small>m</small></b>
+              <svg class="spark" viewBox="0 0 110 34"><polyline points="0,8 14,10 28,9 42,14 56,16 70,18 84,22 98,24 110,26" fill="none" stroke="#1F7A52" stroke-width="2"/></svg>
+              <span class="d"><i data-lucide="trending-down"></i>Down from 9 h 10 m last week</span></div>
+            <div class="kpi"><span class="l">Plastic bottles found this week</span><b class="num">1,284</b>
+              <svg class="spark" viewBox="0 0 110 34"><g fill="#0A7C7A"><rect x="0" y="20" width="11" height="14" rx="2"/><rect x="16" y="14" width="11" height="20" rx="2"/><rect x="32" y="18" width="11" height="16" rx="2"/><rect x="48" y="8" width="11" height="26" rx="2"/><rect x="64" y="12" width="11" height="22" rx="2"/><rect x="80" y="4" width="11" height="30" rx="2"/><rect x="96" y="16" width="11" height="18" rx="2" opacity=".45"/></g></svg>
+              <span class="d" style="color:var(--slate)">Most at Mirfa Beach camping area</span></div>
+            <div class="kpi"><span class="l">Waste removed this week</span><b class="num">412<small>kg</small></b>
+              <svg class="spark" viewBox="0 0 110 34"><polyline points="0,30 14,27 28,24 42,22 56,17 70,14 84,10 98,6 110,4" fill="none" stroke="#0A7C7A" stroke-width="2"/></svg>
+              <span class="d"><i data-lucide="check"></i>31 reports cleared</span></div>
+          </div>
+          <div class="db-grid">
+            <!-- Feed -->
+            <section class="feed" aria-label="Incoming reports">
+              <div class="feed-h"><h2>Incoming</h2><span class="hint" style="font-size:12.5px"><i data-lucide="arrow-down-wide-narrow"></i>Newest first</span></div>
+              <div class="feed-f">
+                <span class="ff on">All 23</span>
+                <span class="ff"><i class="sw" style="background:var(--haz)"></i>Hazard 1</span>
+                <span class="ff"><i class="sw" style="background:var(--ser)"></i>Serious 6</span>
+                <span class="ff"><i class="sw" style="background:var(--mod)"></i>Moderate 11</span>
+                <span class="ff"><i class="sw" style="background:var(--minor)"></i>Minor 5</span>
+              </div>
+              <div class="items">
+                <div class="it sel"><span class="bar" style="background:var(--ser)"></span>
+                  <div class="th photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#beach"/><use href="#items-tar"/></svg></div>
+                  <div><div class="t"><span>Tar balls<span class="new">New</span></span><time>4 min</time></div><div class="p">Al Mirfa Beach, south end</div>
+                  <div class="b"><span class="chip sev-ser"><i data-lucide="diamond"></i>Serious</span><span class="src src-wa"><i data-lucide="message-circle"></i>WhatsApp</span><span class="stt"><i data-lucide="send"></i>Reported</span></div></div></div>
+                <div class="it"><span class="bar" style="background:var(--pos)"></span>
+                  <div class="th" style="background:#3a4246"><svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#4a5357"/><rect width="52" height="52" filter="url(#f-sar)"/><path d="M8 30 C18 20 30 22 44 14 C40 26 26 34 10 36Z" fill="#111417" opacity=".8"/></svg></div>
+                  <div><div class="t"><span>Possible slick</span><time>22 min</time></div><div class="p">Offshore, 18 km NW of Marawah Island</div>
+                  <div class="b"><span class="chip sev-pos"><i data-lucide="satellite"></i>Possible, verify</span><span class="src src-sat"><i data-lucide="satellite"></i>Satellite</span></div></div></div>
+                <div class="it"><span class="bar" style="background:var(--ser)"></span>
+                  <div class="th photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#beach"/><use href="#items-net"/></svg></div>
+                  <div><div class="t"><span>Ghost net, about 30 m</span><time>41 min</time></div><div class="p">Al Mirfa port breakwater</div>
+                  <div class="b"><span class="chip sev-ser"><i data-lucide="diamond"></i>Serious</span><span class="src src-app"><i data-lucide="smartphone"></i>App</span><span class="stt"><i data-lucide="users"></i>Crew M2</span></div></div></div>
+                <div class="it"><span class="bar" style="background:var(--mod)"></span>
+                  <div class="th photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#beach"/><use href="#items-bottles"/></svg></div>
+                  <div><div class="t"><span>Plastic bottles, 23</span><time>1 h</time></div><div class="p">Mirfa Beach camping area</div>
+                  <div class="b"><span class="chip sev-mod"><i data-lucide="triangle"></i>Moderate</span><span class="src src-app"><i data-lucide="smartphone"></i>App</span><span class="stt"><i data-lucide="badge-check"></i>Verified</span></div></div></div>
+                <div class="it"><span class="bar" style="background:var(--mod)"></span>
+                  <div class="th photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#beach"/><use href="#items-bags"/></svg></div>
+                  <div><div class="t"><span>Dumped waste bags</span><time>3 h</time></div><div class="p">Al Mirfa corniche, parking edge</div>
+                  <div class="b"><span class="chip sev-mod"><i data-lucide="triangle"></i>Moderate</span><span class="src src-wa"><i data-lucide="message-circle"></i>WhatsApp</span><span class="stt"><i data-lucide="users"></i>Crew M1</span></div></div></div>
+                <div class="it"><span class="bar" style="background:var(--minor)"></span>
+                  <div class="th photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#beach"/><use href="#items-clean"/></svg></div>
+                  <div><div class="t"><span>Plastic bottles, 14</span><time>Yesterday</time></div><div class="p">Jumeirah Public Beach, Dubai test site</div>
+                  <div class="b"><span class="chip sev-minor"><i data-lucide="sparkles"></i>Cleared</span><span class="src src-app"><i data-lucide="smartphone"></i>App</span><span class="stt">4 h 06 m to clear</span></div></div></div>
+              </div>
+            </section>
+
+            <!-- Map + satellite -->
+            <div class="center">
+              <div class="mapp">
+                <svg class="base" viewBox="40 24 540 356" preserveAspectRatio="xMidYMid slice" aria-label="Map of Al Dhafra coast with report hotspots">
+                  <rect width="700" height="380" fill="#BFE3E0"/>
+                  <path d="M60 40 L330 40 L360 200 L120 210 Z" fill="none" stroke="#0A7C7A" stroke-width="1.5" stroke-dasharray="6 5" opacity=".7"/>
+                  <text x="150" y="62" font-family="Readex Pro, system-ui, sans-serif" font-size="11" fill="#075E5D">Marawah Marine Biosphere Reserve</text>
+                  <path d="M196 120 C214 104 262 100 292 110 C300 120 280 134 246 136 C220 138 194 134 196 120Z" fill="#EDEFEA" stroke="#E9DFCB" stroke-width="4"/>
+                  <text x="214" y="156" font-family="Readex Pro, system-ui, sans-serif" font-size="11.5" fill="#0D2E36" font-weight="600">Marawah Island</text>
+                  <ellipse cx="178" cy="96" rx="10" ry="6" fill="#EDEFEA" stroke="#E9DFCB" stroke-width="3"/>
+                  <text x="158" y="84" font-family="Readex Pro, system-ui, sans-serif" font-size="10.5" fill="#4B6870">Bu Tinah</text>
+                  <ellipse cx="340" cy="168" rx="14" ry="6" fill="#EDEFEA" stroke="#E9DFCB" stroke-width="3"/>
+                  <path d="M0 268 C70 258 130 286 200 272 C260 260 300 292 360 284 C400 280 420 262 452 268 C480 274 500 296 560 288 S660 270 700 278 V380 H0Z" fill="#EDEFEA"/>
+                  <path d="M0 268 C70 258 130 286 200 272 C260 260 300 292 360 284 C400 280 420 262 452 268 C480 274 500 296 560 288 S660 270 700 278" fill="none" stroke="#E9DFCB" stroke-width="7"/>
+                  <path d="M0 330 C150 320 300 340 450 326 S650 318 700 324" fill="none" stroke="#fff" stroke-width="5"/>
+                  <path d="M440 268 L446 252 L462 252 L466 268" fill="#EDEFEA" stroke="#C9D3D2" stroke-width="2"/>
+                  <text x="300" y="318" font-family="Readex Pro, system-ui, sans-serif" font-size="12.5" fill="#0D2E36" font-weight="600">Al Mirfa</text>
+                  <text x="470" y="246" font-family="Readex Pro, system-ui, sans-serif" font-size="10.5" fill="#4B6870">Port</text>
+                  
+                  <circle cx="410" cy="276" r="46" fill="url(#h-ser)"/>
+                  <circle cx="456" cy="262" r="36" fill="url(#h-ser)"/>
+                  <circle cx="352" cy="284" r="54" fill="url(#h-mod)"/>
+                  <circle cx="300" cy="126" r="26" fill="url(#h-min)"/>
+                  <path transform="translate(250 34)" d="M60 96 C80 80 110 78 130 66 C128 86 104 100 70 104Z" fill="#5B4FC4" fill-opacity=".18" stroke="#5B4FC4" stroke-width="1.6" stroke-dasharray="4 3"/>
+                  <use href="#pin-mod" x="346" y="282"/><use href="#pin-mod" x="364" y="290"/><use href="#pin-mod" x="330" y="278"/>
+                  <use href="#pin-ser" x="456" y="258"/><use href="#pin-minor" x="300" y="124"/><use href="#pin-mod" x="392" y="300"/>
+                  <circle cx="414" cy="276" r="18" fill="none" stroke="#0D2E36" stroke-width="2.5"/>
+                  <use href="#pin-ser" x="414" y="276"/>
+                  <g transform="translate(414 238)"><rect x="-42" y="-16" width="84" height="24" rx="6" fill="#0D2E36"/><text x="0" y="1" text-anchor="middle" font-family="Archivo, system-ui, sans-serif" font-weight="700" font-size="12" fill="#fff">BU-2191</text></g>
+                  <g transform="translate(500 306)" font-family="Readex Pro, system-ui, sans-serif" font-size="10" fill="#4B6870"><rect width="60" height="4" fill="#4B6870"/><rect width="30" height="4" fill="#fff"/><text y="16">0</text><text x="48" y="16">5 km</text></g>
+                </svg>
+                <div class="legend"><b>Severity</b>
+                  <div><svg viewBox="-12 -12 24 24"><use href="#pin-haz"/></svg>Hazard</div>
+                  <div><svg viewBox="-12 -12 24 24"><use href="#pin-ser"/></svg>Serious</div>
+                  <div><svg viewBox="-12 -12 24 24"><use href="#pin-mod"/></svg>Moderate</div>
+                  <div><svg viewBox="-12 -12 24 24"><use href="#pin-minor"/></svg>Minor</div>
+                </div>
+                <div class="map-ctl"><button aria-label="Zoom in"><i data-lucide="plus"></i></button><button aria-label="Zoom out"><i data-lucide="minus"></i></button><button aria-label="Layers"><i data-lucide="layers"></i></button></div>
+                <div class="layers"><span class="on"><i data-lucide="flame"></i>Hotspot heat</span><span><i data-lucide="map-pin"></i>Pins</span><span><i data-lucide="users"></i>Crews</span><span><i data-lucide="satellite"></i>Satellite flags</span></div>
+              </div>
+
+              <section class="sat" aria-label="Satellite watch">
+                <div class="sat-view" id="satView">
+                  <svg viewBox="0 0 500 286" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <rect width="500" height="286" fill="#565f63"/>
+                    <rect width="500" height="286" filter="url(#f-sar)"/>
+                    <path d="M0 236 C80 226 160 250 260 238 S420 228 500 240 V286 H0Z" fill="#8b9397"/>
+                    <g id="slick" style="transform-origin:300px 110px">
+                      <path d="M150 150 C190 120 240 118 300 100 C350 86 400 70 440 56 C420 88 370 110 320 128 C260 150 200 168 160 170Z" fill="#121518" opacity=".78" filter="url(#f-blur)"/>
+                    </g>
+                    <path d="M140 160 C190 112 300 90 450 46" fill="none" stroke="#B9B2F3" stroke-width="1.6" stroke-dasharray="5 4"/>
+                    <path d="M136 176 C220 170 340 130 456 64" fill="none" stroke="#B9B2F3" stroke-width="1.6" stroke-dasharray="5 4"/>
+                  </svg>
+                  <span class="sat-flag"><i data-lucide="satellite"></i>Possible slick, please verify</span>
+                  <span class="sat-src">Sentinel-1 replay, 21 Oct 2026, off Umm Al Quwain. Copernicus data.</span>
+                </div>
+                <div class="sat-info">
+                  <h3><i data-lucide="satellite"></i>Satellite watch</h3>
+                  <p>A long dark patch matches a slick pattern. Radar look-alikes include calm water and algae, so a person must check it.</p>
+                  <div class="scrub">
+                    <button id="satPlay" aria-label="Play replay"><i data-lucide="play"></i></button>
+                    <div class="track"><span class="ln"></span><span class="fill" id="satFill"></span>
+                      <span class="tk" style="left:6%"></span><span class="tk" style="left:50%"></span><span class="tk" style="left:94%"></span>
+                      <span class="tl num" style="left:10%">21 Oct</span><span class="tl num" style="left:50%">24 Oct</span><span class="tl num" style="left:88%">27 Oct</span>
+                    </div>
+                  </div>
+                  <button class="btn btn-primary"><i data-lucide="megaphone"></i>Request ground check</button>
+                </div>
+              </section>
+            </div>
+
+            <!-- Detail -->
+            <aside class="detail" aria-label="Report detail">
+              <div class="dt-h">
+                <div><div class="ref num">BU-2191</div><p>Tar balls, Al Mirfa Beach</p></div>
+                <span class="chip sev-ser"><i data-lucide="diamond"></i>Serious</span>
+              </div>
+              <div class="dt-photo photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#beach"/><use href="#items-tar"/><g fill="none" stroke="#5CD6C8" stroke-width="2.5"><rect x="58" y="180" width="140" height="48" rx="5"/><rect x="200" y="184" width="160" height="64" rx="5"/></g></svg><span class="ba-lbl">Reporter photo, 10:38</span></div>
+              <div class="dt-body">
+                <div class="ai-tags"><span><i data-lucide="circle-dot"></i>Tar balls <b class="num">12+</b> <em class="num">88%</em></span><span><i data-lucide="waves"></i>Wet sand, tideline <em class="num">95%</em></span><span><i data-lucide="milk"></i>Bottles <b class="num">0</b></span></div>
+                <dl class="kv">
+                  <dt>Location</dt><dd>24.1043° N, 53.4417° E<br><span style="color:var(--slate)">Pin sent in chat, ±10 m</span></dd>
+                  <dt>Reported</dt><dd>Today 10:38</dd>
+                  <dt>Source</dt><dd><span class="src src-wa"><i data-lucide="message-circle"></i>WhatsApp</span> <span style="color:var(--slate)">+971 50 *** 4417</span></dd>
+                  <dt>Nearby</dt><dd>2 similar reports within 500 m today</dd>
+                  <dt>Route to</dt><dd>Al Dhafra Region Municipality, copy EAD</dd>
+                </dl>
+                <div class="assign">
+                  <span style="font-size:12.5px;color:var(--slate)">Assign crew</span>
+                  <div class="sel"><div><b>Crew M2</b><small>3 people, 2.6 km away, free at 11:00</small></div><i data-lucide="chevron-down"></i></div>
+                </div>
+              </div>
+              <div class="dt-actions">
+                <button class="btn btn-primary"><i data-lucide="users"></i>Assign crew</button>
+                <button class="btn btn-secondary"><i data-lucide="camera"></i>Mark cleared</button>
+                <span class="note"><i data-lucide="info"></i>Mark cleared needs an after photo. Points go to the reporter then.</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHATSAPP ================= -->
+  <section class="sec" id="whatsapp">
+    <div class="sec-head">
+      <h2>WhatsApp flow</h2>
+      <p>For people who will never install an app. WhatsApp strips GPS from photos, so the bot asks for a location pin. Status updates and points follow later in the same chat.</p>
+      <span class="hint"><i data-lucide="move-horizontal"></i>English, then Arabic. Scroll inside each chat to read the whole thread.</span>
+    </div>
+    <div class="rail">
+
+      <figure>
+        <div class="phone"><div class="screen wa">
+          <div class="sbar on-dark"><span class="num">10:36</span><span class="island"></span><span class="ic"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+          <div class="wa-head"><i data-lucide="chevron-left"></i><span class="av"><svg viewBox="0 0 96 96"><use href="#mark"/></svg></span><div><b>BroomUp<i data-lucide="badge-check"></i></b><span>Business account</span></div></div>
+          <div class="wa-body">
+            <div class="msg out img"><div class="photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#beach"/><use href="#items-tar"/></svg></div><time>10:36</time></div>
+            <div class="msg in">Got your photo, thanks. Now tap 📎 then <b>Location</b> and send the pin where you took it. WhatsApp removes the location from photos, so I need it separately.<time>10:36</time></div>
+            <div class="msg out" style="padding:3px"><div class="locm"><svg viewBox="0 0 170 84" preserveAspectRatio="xMidYMid slice"><rect width="170" height="84" fill="#BFE3E0"/><path d="M0 52 C40 46 80 60 120 52 S160 48 170 50 V84 H0Z" fill="#EDEFEA"/><path d="M0 52 C40 46 80 60 120 52 S160 48 170 50" fill="none" stroke="#E9DFCB" stroke-width="5"/><path d="M85 22 a9 9 0 0 1 9 9 c0 7 -9 15 -9 15 s-9 -8 -9 -15 a9 9 0 0 1 9 -9z" fill="#C2410C" stroke="#fff" stroke-width="2"/></svg></div><div class="loct">Al Mirfa Beach</div><time>10:37</time></div>
+            <div class="msg in">Looks like <b>tar balls</b>, <b>Serious</b>. No plastic bottles in this one. Reply <b>1</b> if that's right, <b>2</b> to change it.<time>10:37</time></div>
+            <div class="msg out">1<time>10:38</time></div>
+            <div class="msg in">Reported. Your reference is <span class="refb">BU-2191</span>. I've sent it to Al Dhafra Region Municipality. I'll message you when a crew is on it.<time>10:38</time></div>
+            <div class="msg in">Please don't touch it. Oil and tar can irritate skin. Keep children and pets away.<time>10:38</time></div>
+            <div class="daysep">Today, 14:55</div>
+            <div class="msg in">Swept. <span class="refb">BU-2191</span> at Al Mirfa Beach is cleared. Before and after photos: broomup.ae/r/2191<time>14:55</time></div>
+            <div class="msg in">You earned <b>60 points</b> for this report. Balance: 60. Get the app to spend them: broomup.ae/app<time>14:55</time></div>
+          </div>
+          <div class="wa-input"><div><i data-lucide="smile"></i>Message<i data-lucide="paperclip" style="margin-left:auto"></i><i data-lucide="camera"></i></div><button aria-label="Voice"><i data-lucide="mic"></i></button></div>
+          <span class="homebar"></span>
+        </div></div>
+        <figcaption data-later="English, later that day|Safety note, then hours later the cleared notice with a before and after link, and points."><b>English, reporting</b>Photo, then location pin, then AI result, confirm and reference number.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="phone"><div class="screen wa rtl" lang="ar" dir="rtl">
+          <div class="sbar on-dark" dir="ltr"><span class="num">10:36</span><span class="island"></span><span class="ic"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+          <div class="wa-head"><i data-lucide="chevron-left" class="flip"></i><span class="av"><svg viewBox="0 0 96 96"><use href="#mark"/></svg></span><div><b>BroomUp<i data-lucide="badge-check"></i></b><span>حساب تجاري</span></div></div>
+          <div class="wa-body">
+            <div class="msg out img"><div class="photo"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#beach"/><use href="#items-bottles"/></svg></div><time>10:36</time></div>
+            <div class="msg in">وصلت الصورة، شكراً. الآن اضغط 📎 ثم <b>الموقع</b> وأرسل الموقع الذي التقطت فيه الصورة. واتساب يحذف الموقع من الصور، لذلك أحتاجه منفصلاً.<time>10:36</time></div>
+            <div class="msg out" style="padding:3px"><div class="locm"><svg viewBox="0 0 170 84" preserveAspectRatio="xMidYMid slice"><rect width="170" height="84" fill="#BFE3E0"/><path d="M0 52 C40 46 80 60 120 52 S160 48 170 50 V84 H0Z" fill="#EDEFEA"/><path d="M0 52 C40 46 80 60 120 52 S160 48 170 50" fill="none" stroke="#E9DFCB" stroke-width="5"/><path d="M85 22 a9 9 0 0 1 9 9 c0 7 -9 15 -9 15 s-9 -8 -9 -15 a9 9 0 0 1 9 -9z" fill="#F2B21B" stroke="#fff" stroke-width="2"/></svg></div><div class="loct">شاطئ المرفأ، منطقة التخييم</div><time>10:37</time></div>
+            <div class="msg in">يبدو أنها <b>قوارير بلاستيكية</b>، بدرجة <b>متوسط</b>. أرى حوالي 23 من القوارير البلاستيكية. أرسل <b>1</b> إذا كان ذلك صحيحاً، أو <b>2</b> للتعديل.<time>10:37</time></div>
+            <div class="msg out">1<time>10:38</time></div>
+            <div class="msg in">تم الإبلاغ. رقم البلاغ <span class="refb" dir="ltr">BU-2188</span>. أرسلته إلى بلدية منطقة الظفرة. سأراسلك عندما يتولاه فريق.<time>10:38</time></div>
+            <div class="daysep">اليوم، 11:20</div>
+            <div class="msg in">فريق من بلدية منطقة الظفرة يعمل الآن على البلاغ <span class="refb" dir="ltr">BU-2188</span>.<time>11:20</time></div>
+            <div class="typing" aria-label="typing"><i></i><i></i><i></i></div>
+          </div>
+          <div class="wa-input"><div><i data-lucide="smile"></i>رسالة<i data-lucide="paperclip" style="margin-right:auto"></i><i data-lucide="camera"></i></div><button aria-label="Voice"><i data-lucide="mic"></i></button></div>
+          <span class="homebar"></span>
+        </div></div>
+        <figcaption data-later="Arabic, later that day|Crew assigned update. Reference numbers stay left to right inside Arabic text."><b>Arabic, reporting</b>Mirrored layout. The bottle count is the Ma Hawa story in one line.</figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ================= SYSTEM ================= -->
+  <section class="sec" id="system">
+    <div class="sec-head">
+      <h2>Colour and type</h2>
+      <p>The brand lives in cool water colours. Warm hues only ever mean a problem, and always come with a label and a shape.</p>
+    </div>
+    <div class="swatches">
+      <div class="sw"><div style="background:#0D2E36"></div><p><b>Ink</b><span>#0D2E36</span></p></div>
+      <div class="sw"><div style="background:#0A7C7A"></div><p><b>Lagoon</b><span>#0A7C7A</span></p></div>
+      <div class="sw"><div style="background:#5CD6C8"></div><p><b>Foam</b><span>#5CD6C8</span></p></div>
+      <div class="sw"><div style="background:#F2F6F5;border-bottom:1px solid var(--line)"></div><p><b>Salt</b><span>#F2F6F5</span></p></div>
+      <div class="sw"><div style="background:#4B6870"></div><p><b>Slate</b><span>#4B6870</span></p></div>
+      <div class="sw"><div style="background:#E9DFCB"></div><p><b>Sand</b><span>#E9DFCB, illustration only</span></p></div>
+    </div>
+    <div class="sev-scale">
+      <div style="background:var(--minor-t);color:var(--minor)"><b><i data-lucide="circle"></i>Minor</b><span>#1F7A52</span></div>
+      <div style="background:var(--mod-t);color:var(--mod-text)"><b><i data-lucide="triangle"></i>Moderate</b><span>#F2B21B</span></div>
+      <div style="background:var(--ser-t);color:var(--ser-text)"><b><i data-lucide="diamond"></i>Serious</b><span>#C2410C</span></div>
+      <div style="background:var(--haz-t);color:var(--haz)"><b><i data-lucide="octagon-alert"></i>Hazard</b><span>#9F1239</span></div>
+      <div style="background:var(--pos-t);color:var(--pos)"><b><i data-lucide="satellite"></i>Possible, verify</b><span>#5B4FC4</span></div>
+    </div>
+    <div class="type-spec">
+      <div class="card"><div class="a">1,284 bottles</div><small>Archivo, width 125, weight 800. Wordmark, headlines, numbers.</small></div>
+      <div class="card"><div class="b">Your report is saved and will send when you're back in range.</div><small>Readex Pro 400, 17 px, line height 1.5. All UI text.</small></div>
+      <div class="card"><div class="c" lang="ar">تم التنظيف. شكراً على دقة ملاحظتك.</div><small>Readex Pro Arabic, line height 1.7. Same family, same rhythm.</small></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Files: <code>design-system.md</code> <code>tokens.ts</code> <code>screen-specs.md</code> <code>logo.svg</code> <code>mockups.html</code></span>
+    <span>Demo data only. Partner and government names are text labels for concepts; no live integrations are implied. Satellite panel is a replay, not live detection.</span>
+  </footer>
+</div>
+
+<script>
+  // WhatsApp: show each thread twice, start and end, so the whole flow reads without scrolling.
+  document.querySelectorAll('#whatsapp figure').forEach(function(f){
+    var cap=f.querySelector('figcaption'), parts=cap.dataset.later.split('|');
+    var c=f.cloneNode(true), cc=c.querySelector('figcaption');
+    cc.innerHTML='<b>'+parts[0]+'</b>'+parts[1]; cc.removeAttribute('data-later');
+    f.after(c); c.querySelector('.wa-body').setAttribute('data-scroll-end','');
+  });
+  lucide.createIcons({attrs:{'stroke-width':1.75}});
+  document.querySelectorAll('[data-scroll-end]').forEach(function(e){e.scrollTop=e.scrollHeight;});
+  // Satellite replay: user-triggered, shows the slick widening across three passes.
+  (function(){
+    var btn=document.getElementById('satPlay'), fill=document.getElementById('satFill'), slick=document.getElementById('slick');
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches, t=null;
+    function frame(i){
+      var s=[.55,.8,1][i]; fill.style.width=[6,50,94][i]+'%';
+      slick.style.transition=reduce?'none':'transform .6s cubic-bezier(.2,.8,.2,1)';
+      slick.style.transform='scale('+s+')';
+    }
+    frame(2);
+    btn.addEventListener('click',function(){
+      clearTimeout(t); var i=0; frame(0);
+      (function next(){ if(++i<3){ t=setTimeout(function(){frame(i);next();}, reduce?0:900);} })();
+    });
+  })();
+</script>
+</body>
+</html>

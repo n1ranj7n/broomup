@@ -1,0 +1,23 @@
+# dependencies and build output
+node_modules/
+dist/
+build/
+.expo/
+web-build/
+apps/mobile/android/
+apps/mobile/ios/
+*.tsbuildinfo
+
+# env and secrets (only the .env.example files are committed)
+.env
+.env.*
+!.env.example
+supabase/functions/.env
+supabase/.temp/
+supabase/.branches/
+
+# local tooling
+.tmp-pg/
+*.log
+.DS_Store
+Thumbs.db

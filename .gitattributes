@@ -1,0 +1,4 @@
+# Keep LF in shell scripts and SQL so they work when the repo is checked out on Windows
+* text=auto
+*.sh text eol=lf
+*.sql text eol=lf
